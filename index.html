@@ -1,69 +1,83 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="oxford">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oh Yee Peng — Business Analyst Portfolio</title>
-  <meta name="description" content="Interactive Business Analyst portfolio of Oh Yee Peng — 7+ years across Online Travel Agency (OTA) platforms, Banking, and Insurance. Requirements analysis, 3rd-party API specs, AI-assisted delivery, release governance, and hands-on UAT/Playwright verification." />
+  <title>Oh Yee Peng — Business Analyst Portfolio (Editorial Preview)</title>
+  <meta name="description"
+    content="Interactive Business Analyst portfolio of Oh Yee Peng — 7+ years across Online Travel Agency (OTA) platforms, Corporate Banking, and Life Insurance. 3rd-party API analysis, release governance, Manual QA, Playwright E2E, and AI-assisted delivery." />
   <meta name="robots" content="noindex, nofollow" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Oh Yee Peng — Technical Business Analyst" />
-  <meta property="og:description" content="7+ years in Online Travel Tech (OTA), Banking &amp; Insurance — Requirements, 3rd-Party API Analysis, AI-Assisted Delivery, Release Governance &amp; UAT Verification." />
+  <meta property="og:title" content="Oh Yee Peng — Business Analyst" />
+  <meta property="og:description"
+    content="7+ years across Online Travel Tech (OTA), Banking &amp; Insurance — Requirements, 3rd-Party APIs, Release Governance, Manual QA &amp; Playwright E2E." />
   <meta property="og:image" content="assets/og-preview.jpg" />
 
-  <!-- Inline SVG Oxford Blue Glass-Shard Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%230B0B10'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='10,4 50,4 60,14 60,60 14,60 4,50 4,10' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='800' fill='%23FFFFFF'%3EOY%3C/text%3E%3C/svg%3E" />
+  <!-- Inline SVG Editorial Orange Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF6A2B'/%3E%3Cstop offset='100%25' stop-color='%23B91C1C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='800' fill='%23ffffff'%3EOY%3C/text%3E%3C/svg%3E" />
 
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261222b" />
 </head>
-<body>
-  <a href="#mainContent" class="skip-link">Skip to content</a>
 
-  <div class="ambient-bg no-print" aria-hidden="true">
-    <div class="ambient-orb ambient-orb-1"></div>
-    <div class="ambient-orb ambient-orb-2"></div>
+<body>
+  <!-- Sleek 0% -> 100% Editorial Preloader Curtain -->
+  <div id="pageLoader" class="page-loader no-print" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-brand">
+        <span class="loader-mark">OY</span>
+        <span class="loader-role">Business Analyst Portfolio</span>
+      </div>
+      <div id="loaderPct" class="loader-pct">00<span class="loader-sym">%</span></div>
+      <div class="loader-rail">
+        <div id="loaderFill" class="loader-fill"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Sticky Header + Mobile Menu Drawer -->
-  <header class="site-header no-print">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Oh Yee Peng — Home">
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <!-- Floating Compact Sticky Nav (appears cleanly on scroll) -->
+  <header id="stickyNav" class="sticky-nav no-print" aria-label="Sticky Navigation">
+    <div class="container sticky-nav-inner">
+      <a href="#top" class="brand">
         <span class="brand-logo" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#oyStickyBg)" stroke="rgba(255,122,69,0.45)"
+              stroke-width="1.2" />
+            <rect class="logo-orbit" x="2" y="2" width="32" height="32" rx="9" stroke="#FFD0B5" stroke-width="1.6"
+              stroke-dasharray="28 98" stroke-linecap="round" />
+            <text x="18" y="22.5" text-anchor="middle" font-family="Segoe UI,Inter,sans-serif" font-size="13"
+              font-weight="900" fill="#FFFFFF" letter-spacing="-0.03em">OY</text>
             <defs>
-              <linearGradient id="oyBorder" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#60A5FA" />
-                <stop offset="50%" stop-color="#60A5FA" />
-                <stop offset="100%" stop-color="#2563EB" />
-              </linearGradient>
-              <linearGradient id="oyFill" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#1E1E23" stop-opacity="0.92" />
-                <stop offset="100%" stop-color="#020617" stop-opacity="0.96" />
+              <linearGradient id="oyStickyBg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF6A2B" />
+                <stop offset="1" stop-color="#9A1B0B" />
               </linearGradient>
             </defs>
-            <polygon points="7,2 32,2 38,8 38,33 33,38 8,38 2,32 2,7" fill="url(#oyFill)" stroke="url(#oyBorder)" stroke-width="1.8" />
-            <polygon class="logo-orbit" points="7,2 32,2 38,8 38,33 33,38 8,38 2,32 2,7" fill="none" stroke="#DBEAFE" stroke-width="1.6" stroke-dasharray="16 112" />
-            <text x="20" y="24.5" text-anchor="middle" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.5" fill="#F8FAFC">OY</text>
           </svg>
         </span>
         <span>Oh Yee Peng</span>
       </a>
-
-      <nav class="nav-desktop" aria-label="Primary">
+      <nav class="nav-links glass-pill-nav" aria-label="Primary">
         <a href="#about">About</a>
-        <a href="#ai-architecture">AI Workflow</a>
-        <a href="#projects">Work &amp; Flows</a>
+        <a href="#ai-workflow">AI Workflow</a>
+        <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <button id="themeToggleBtn" type="button" class="btn-chip" aria-pressed="true">Light Mode</button>
-        <button id="menuToggleBtn" type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <div class="nav-actions">
+        <a href="#contact" class="pill-cta pill-cta-sm">
+          <span>Get in touch</span>
+          <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <button id="menuToggleBtn" type="button" class="menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="18" x2="21" y2="18" />
@@ -71,325 +85,615 @@
         </button>
       </div>
     </div>
-
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
       <a href="#about">About</a>
-      <a href="#ai-architecture">AI Workflow</a>
-      <a href="#projects">Work &amp; Flows</a>
+      <a href="#ai-workflow">AI Workflow</a>
+      <a href="#projects">Work</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main id="mainContent" class="container">
+  <main id="mainContent">
     <div id="top"></div>
 
-    <!-- HERO SECTION -->
-    <section id="about" class="hero-stage" aria-label="Introduction">
-      <div id="heroCard" class="shard-panel hero-card">
-        <canvas id="heroCanvas" class="no-print" aria-hidden="true"></canvas>
+    <!-- ==================================================================
+         EDITORIAL HERO CARD (Folioblox-Inspired Fiery Orange + Obsidian)
+         ================================================================== -->
+    <section id="about" class="hero-wrapper" aria-label="Introduction">
+      <div class="hero-frame">
+        <div class="hero-surface">
+          <!-- Aurem-Style Animated Crimson Smoke & Ember Dust Canvas -->
+          <div class="hero-geo-glow" aria-hidden="true">
+            <canvas id="heroSmokeCanvas" class="hero-smoke-canvas"></canvas>
+            <div class="hero-smoke-vignette"></div>
+            <div class="geo-arc geo-arc-1"><span class="geo-orbit-dot"></span></div>
+            <div class="geo-arc geo-arc-2"></div>
+          </div>
 
-        <div class="hero-grid">
-          <div>
-            <span class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              Open to Business Analyst &amp; Technical BA Roles
-            </span>
+          <!-- Hero Top Bar -->
+          <div class="hero-topbar no-print">
+            <a href="#top" class="brand hero-brand">
+              <span class="brand-logo" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                  <rect x="2" y="2" width="32" height="32" rx="9" fill="rgba(14,8,7,0.42)"
+                    stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                  <rect class="logo-orbit" x="2" y="2" width="32" height="32" rx="9" stroke="#FFFFFF" stroke-width="1.7"
+                    stroke-dasharray="26 100" stroke-linecap="round" />
+                  <text x="18" y="22.5" text-anchor="middle" font-family="Segoe UI,Inter,sans-serif" font-size="13"
+                    font-weight="900" fill="#FFFFFF" letter-spacing="-0.03em">OY</text>
+                </svg>
+              </span>
+              <span>Oh Yee Peng</span>
+            </a>
 
-            <h1 class="hero-title">
-              Bridging Business &amp; Quality in
-              <span id="roleRotator" class="gradient-text">Online Travel Tech</span>
-            </h1>
+            <nav class="hero-nav glass-pill-nav" aria-label="Hero Navigation">
+              <a href="#ai-workflow">AI Workflow</a>
+              <a href="#projects">Work</a>
+              <a href="#experience">Experience</a>
+              <a href="#skills">Skills</a>
+            </nav>
 
-            <p class="hero-bio">
-              I'm <strong>Oh Yee Peng</strong> — a Business Analyst with <strong>7+ years of experience</strong> (including hands-on QA), primarily in <strong>Online Travel Agency (OTA)</strong> platforms, alongside <strong>Banking (2 years)</strong> and <strong>Insurance (1+ year)</strong>. I translate business requirements and 3rd-party API specifications into reliable releases backed by Manual QA, Playwright E2E automation, and API log verification.
-            </p>
+            <a href="#contact" class="pill-cta pill-cta-white">
+              <span>Get in touch</span>
+              <span class="pill-arrow pill-arrow-orange" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
 
-            <div class="metrics-grid">
-              <div class="metric-tile">
-                <div class="metric-val">7+ Yrs</div>
-                <div class="metric-lbl">BA &amp; QA Delivery</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-val">12 / Yr</div>
-                <div class="metric-lbl">Monthly Releases</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-val">GDS / NDC</div>
-                <div class="metric-lbl">3rd-Party APIs</div>
-              </div>
-              <div class="metric-tile">
-                <div class="metric-val">PSM I</div>
-                <div class="metric-lbl">Scrum Certified</div>
+          <!-- Hero Editorial Split -->
+          <div class="hero-main">
+            <div class="hero-left">
+              <span class="hero-status-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                Open to Business Analyst &amp; Technical BA Roles
+              </span>
+              <span class="hero-kicker">Hey, I'm a</span>
+              <h1 class="hero-display">
+                Business<br />Analyst
+              </h1>
+              <div class="hero-role-sub">
+                7+ Years &bull; Specializing in <span id="roleRotator" class="role-highlight">Online Travel Tech</span>
               </div>
             </div>
 
-            <div class="hero-cta-row no-print">
-              <a href="#ai-architecture" class="btn-primary">See My AI Delivery Flow</a>
-              <a href="https://www.linkedin.com/in/aiden-oh-133055184/" target="_blank" rel="noopener noreferrer" class="btn-chip" style="display:inline-flex;align-items:center;gap:6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <div class="hero-right">
+              <h2 class="hero-statement">Great delivery should feel <span class="serif-it">effortless.</span></h2>
+              <p class="hero-bio">
+                I translate complex business rules and 3rd-party API specs into predictable monthly releases — backed by
+                hands-on Manual QA, Playwright E2E automation, and raw API log verification across <strong>OTA</strong>,
+                <strong>Banking</strong>, and <strong>Insurance</strong>.
+              </p>
+              <div class="hero-cta-row no-print">
+                <a href="#ai-workflow" class="pill-cta pill-cta-white">
+                  <span>See AI Workflow</span>
+                  <span class="pill-arrow pill-arrow-orange" aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="https://www.linkedin.com/in/aiden-oh-133055184/" target="_blank" rel="noopener noreferrer"
+                  class="pill-ghost">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                  LinkedIn
+                </a>
+                <button type="button" class="pill-ghost" data-copy-email>Copy Email</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Bottom #01 - #04 Pillars -->
+          <div class="hero-pillars" role="list" aria-label="Core BA pillars">
+            <a href="#projects" class="hero-pillar" data-jump-filter="ota">
+              <span class="pillar-num">#01</span>
+              <span class="pillar-label">Requirements &amp; APIs</span>
+            </a>
+            <a href="#projects" class="hero-pillar" data-jump-filter="governance">
+              <span class="pillar-num">#02</span>
+              <span class="pillar-label">Release Governance (12/Yr)</span>
+            </a>
+            <a href="#projects" class="hero-pillar" data-jump-filter="qa">
+              <span class="pillar-num">#03</span>
+              <span class="pillar-label">Manual &amp; Playwright QA</span>
+            </a>
+            <a href="#ai-workflow" class="hero-pillar">
+              <span class="pillar-num">#04</span>
+              <span class="pillar-label">AI-Assisted Delivery</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Matte-Black Trust / Domain Strip Directly Under Rounded Hero -->
+        <div class="trust-strip">
+          <span class="trust-lead">Experience Across</span>
+          <div class="trust-items">
+            <button type="button" class="trust-item" data-domain="ota">
+              <span class="trust-icon" aria-hidden="true">&#9670;</span>
+              <span>OTA Travel Tech <em>~4 Yrs</em></span>
+            </button>
+            <button type="button" class="trust-item" data-domain="banking">
+              <span class="trust-icon" aria-hidden="true">&#9670;</span>
+              <span>Corporate Banking <em>2 Yrs</em></span>
+            </button>
+            <button type="button" class="trust-item" data-domain="banking">
+              <span class="trust-icon" aria-hidden="true">&#9670;</span>
+              <span>Life Insurance <em>1+ Yr</em></span>
+            </button>
+            <div class="trust-item trust-static">
+              <span class="trust-icon" aria-hidden="true">&#10003;</span>
+              <span>Scrum Master <em>PSM I</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container main-sections">
+      <!-- ================================================================
+           EDITORIAL VALUE SECTION (3 Matte Charcoal Bento Cards w/ Orange Line)
+           ================================================================ -->
+      <section class="ed-section" aria-labelledby="valueHeading">
+        <div class="index-bar">
+          <span class="index-num">(01) WHAT I BRING</span>
+          <span class="index-rule" aria-hidden="true"></span>
+          <span class="index-meta">7+ YEARS &bull; 3 DOMAINS</span>
+        </div>
+        <div class="ed-head">
+          <div>
+            <h2 id="valueHeading" class="ed-title">Shaping Complex Specs Into<br /><span class="serif-it">Reliable
+                Releases.</span></h2>
+          </div>
+          <div class="ed-head-right">
+            <p class="ed-lead">
+              From 3rd-party API feasibility to live UAT sign-off, I bridge business intent and technical execution so
+              teams ship with clarity and zero guesswork.
+            </p>
+            <a href="#projects" class="pill-cta pill-cta-orange">
+              <span>Explore Work</span>
+              <span class="pill-arrow pill-arrow-white" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bento-3">
+          <article class="bento-card">
+            <div class="bento-top-line" aria-hidden="true"></div>
+            <div>
+              <div class="bento-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="12" r="2.5" />
+                  <circle cx="19" cy="6" r="2.5" />
+                  <circle cx="19" cy="18" r="2.5" />
+                  <path class="icon-flow" d="M7.5 11L16.5 7M7.5 13L16.5 17" />
+                </svg>
+              </div>
+              <span class="bento-kicker">Clarity before code.</span>
+              <h3 class="bento-title">Requirements &amp; API Gap Analysis</h3>
+              <p class="bento-desc">Translate business goals and 3rd-party OpenAPI specs into clear field-mapping
+                sheets, edge-case rules, and dev-ready acceptance criteria.</p>
+            </div>
+            <span class="bento-foot">GDS &bull; NDC &bull; REST / JSON &bull; Pre-Dev Alignment</span>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top-line" aria-hidden="true"></div>
+            <div>
+              <div class="bento-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+                  <path class="emblem-pulse" d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <span class="bento-kicker">Verified against truth.</span>
+              <h3 class="bento-title">Hands-On QA &amp; Log Proof</h3>
+              <p class="bento-desc">Combine Manual QA, live-UAT Playwright E2E flows, and raw server API log
+                cross-checks so UI behavior matches backend payloads 1-to-1.</p>
+            </div>
+            <span class="bento-foot">Manual UAT &bull; Playwright E2E &bull; Server API Logs</span>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top-line" aria-hidden="true"></div>
+            <div>
+              <div class="bento-icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16" />
+                  <path class="emblem-float" d="M7 15v-4M12 15V8M17 15V5" />
+                  <circle class="emblem-pulse" cx="17" cy="4" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <span class="bento-kicker">Predictable every month.</span>
+              <h3 class="bento-title">Release Governance &amp; AI</h3>
+              <p class="bento-desc">Coordinate 12+ monthly releases per year with SonarQube developer checklists, Fix
+                Version HTML summaries, and governed AI playbooks.</p>
+            </div>
+            <span class="bento-foot">12 Releases/Yr &bull; SonarQube &bull; Hybrid Sign-Off</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           DUAL-ROW EDITORIAL MARQUEE (Aurem Signature Stack & Domain Ribbon)
+           ================================================================ -->
+      <section class="marquee-section no-print" aria-label="Tools and domains ticker">
+        <div class="marquee-kicker">&#10022; TOOLS, SPECS &amp; DOMAINS I WORK WITH</div>
+        <div class="marquee-wrap">
+          <div class="marquee-track">
+            <span>OpenAPI / Swagger</span><i>&#10022;</i><span>Playwright E2E</span><i>&#10022;</i><span>JIRA &amp; Fix
+              Version</span><i>&#10022;</i><span>SonarQube</span><i>&#10022;</i><span>GDS &amp;
+              NDC</span><i>&#10022;</i><span>REST / JSON</span><i>&#10022;</i><span>Server API
+              Logs</span><i>&#10022;</i><span>Meta Pixel QA</span><i>&#10022;</i>
+            <span>OpenAPI / Swagger</span><i>&#10022;</i><span>Playwright E2E</span><i>&#10022;</i><span>JIRA &amp; Fix
+              Version</span><i>&#10022;</i><span>SonarQube</span><i>&#10022;</i><span>GDS &amp;
+              NDC</span><i>&#10022;</i><span>REST / JSON</span><i>&#10022;</i><span>Server API
+              Logs</span><i>&#10022;</i><span>Meta Pixel QA</span><i>&#10022;</i>
+          </div>
+          <div class="marquee-track marquee-reverse marquee-serif">
+            <span>Requirements Analysis</span><i>&#10022;</i><span>Release Governance</span><i>&#10022;</i><span>Manual
+              UAT</span><i>&#10022;</i><span>OTA Travel Tech</span><i>&#10022;</i><span>Corporate
+              Banking</span><i>&#10022;</i><span>Life Insurance (AS/400)</span><i>&#10022;</i><span>Scrum PSM
+              I</span><i>&#10022;</i><span>Hybrid Sign-Off</span><i>&#10022;</i>
+            <span>Requirements Analysis</span><i>&#10022;</i><span>Release Governance</span><i>&#10022;</i><span>Manual
+              UAT</span><i>&#10022;</i><span>OTA Travel Tech</span><i>&#10022;</i><span>Corporate
+              Banking</span><i>&#10022;</i><span>Life Insurance (AS/400)</span><i>&#10022;</i><span>Scrum PSM
+              I</span><i>&#10022;</i><span>Hybrid Sign-Off</span><i>&#10022;</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           AI-ASSISTED DELIVERY PIPELINE (Interactive 5-Step Flow)
+           ================================================================ -->
+      <section id="ai-workflow" class="ed-section" aria-labelledby="aiArchHeading">
+        <div class="index-bar">
+          <span class="index-num">(02) AI WORKFLOW</span>
+          <span class="index-rule" aria-hidden="true"></span>
+          <span class="index-meta">5 STEPS &bull; HUMAN-IN-THE-LOOP</span>
+        </div>
+        <div class="ed-head">
+          <div>
+            <h2 id="aiArchHeading" class="ed-title">From Requirement to Release<br /><span class="serif-it">in Five
+                Steps.</span></h2>
+          </div>
+          <div class="ed-head-right">
+            <p class="ed-lead">
+              My real daily BA &amp; QA loop — click any stage to see what I ask AI, what it produces, and inspect
+              sanitized mock proofs.
+            </p>
+          </div>
+        </div>
+
+        <div id="blueprintShell" class="blueprint-shell">
+          <div class="bp-topbar">
+            <div>
+              <h3 class="bp-title">How AI Fits Into My Daily BA &amp; QA Delivery</h3>
+              <p class="bp-sub">Click any stage &bull; Human-in-the-loop owns specs &amp; final sign-off.</p>
+            </div>
+            <div class="bp-controls no-print">
+              <button id="bpMotionBtn" type="button" class="bp-motion-btn" aria-pressed="false">Pause motion</button>
+            </div>
+          </div>
+
+          <div class="bp-canvas">
+            <div id="bpFlowView" class="bp-flow-view">
+              <div id="bpFlowRow" class="v3-nodes-row" role="tablist" aria-label="AI delivery stages"></div>
+              <div class="v3-connector-stage" aria-hidden="true">
+                <svg class="v3-wave-svg" viewBox="0 0 1000 36" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.25" />
+                      <stop offset="50%" stop-color="#FF6A2B" stop-opacity="0.90" />
+                      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.35" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 18 Q 125 6, 250 18 T 500 18 T 750 18 T 1000 18" fill="none" stroke="rgba(255,106,43,0.18)"
+                    stroke-width="1.5" />
+                  <path class="v3-wave-path" d="M0 18 Q 125 6, 250 18 T 500 18 T 750 18 T 1000 18" fill="none"
+                    stroke="url(#waveGrad)" stroke-width="2" />
+                </svg>
+                <div id="v3PointerDock" class="v3-pointer-dock">
+                  <div class="v3-stem-beam"></div>
+                  <div class="v3-orb-pulse"></div>
+                  <div class="v3-stem-down"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="bpInspector" class="bp-inspector" aria-live="polite"></div>
+
+            <div class="v2-bottom-bar">
+              <span class="bp-return-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 14 4 9 9 4" />
+                  <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+                </svg>
+                Sanitized real workflow &bull; Zero provider names or credentials
+              </span>
+              <span class="bp-verified-pill">&#10003; BA / QA Owns Specs &amp; Final Sign-Off</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PORTFOLIO PROJECTS (Bento Grid + Interactive 4-Step Modals)
+           ================================================================ -->
+      <section id="projects" class="ed-section" aria-labelledby="projectsHeading">
+        <div class="index-bar">
+          <span class="index-num">(03) SELECTED WORK</span>
+          <span class="index-rule" aria-hidden="true"></span>
+          <span class="index-meta">6 CASE FLOWS &bull; CLICK TO INSPECT</span>
+        </div>
+        <div class="ed-head">
+          <div>
+            <h2 id="projectsHeading" class="ed-title">Key Work &amp;<br /><span class="serif-it">Verification
+                Flows.</span></h2>
+          </div>
+          <div class="ed-head-right">
+            <p class="ed-lead">Select any project card to inspect its 4-step BA &amp; QA delivery workflow and key
+              deliverables.</p>
+            <div class="no-print">
+              <label for="projectSearch" class="skip-link">Search projects</label>
+              <input id="projectSearch" type="search" class="search-input"
+                placeholder="Search Playwright, API, SonarQube..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-toolbar no-print">
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Work</button>
+            <button type="button" class="filter-btn" data-filter="ota" aria-pressed="false">OTA &amp; APIs</button>
+            <button type="button" class="filter-btn" data-filter="qa" aria-pressed="false">Automation &amp; QA</button>
+            <button type="button" class="filter-btn" data-filter="governance" aria-pressed="false">Release &amp;
+              Reporting</button>
+            <button type="button" class="filter-btn" data-filter="banking" aria-pressed="false">Banking &amp;
+              Insurance</button>
+          </div>
+
+          <div class="carousel-controls">
+            <span class="carousel-hint">Drag or scroll &rarr;</span>
+            <button id="projPrevBtn" type="button" class="carousel-arrow"
+              aria-label="Scroll projects left">&larr;</button>
+            <button id="projNextBtn" type="button" class="carousel-arrow"
+              aria-label="Scroll projects right">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="projects-rail-wrap">
+          <div id="projectsGrid" class="projects-rail" tabindex="0" aria-label="Scrollable project cards"></div>
+        </div>
+
+        <div class="rail-progress-wrap no-print" aria-hidden="true">
+          <div class="rail-progress-track">
+            <div id="projRailFill" class="rail-progress-fill"></div>
+          </div>
+          <span id="projRailCount" class="rail-progress-count">01 / 06</span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           EXPERIENCE & EDUCATION TIMELINE (Aurem Sticky + Scroll-Illuminated)
+           ================================================================ -->
+      <section id="experience" class="ed-section" aria-labelledby="expHeading">
+        <div class="index-bar">
+          <span class="index-num">(04) CAREER JOURNEY</span>
+          <span class="index-rule" aria-hidden="true"></span>
+          <span class="index-meta">2015 &ndash; PRESENT &bull; 7+ YEARS</span>
+        </div>
+
+        <div class="exp-split">
+          <div class="exp-sticky">
+            <h2 id="expHeading" class="ed-title">Experience &amp;<br /><span class="serif-it">Education.</span></h2>
+            <p class="exp-intro">
+              7+ years translating business requirements, 3rd-party API specs, and hands-on QA into reliable releases
+              across Online Travel Tech, Corporate Banking, and Life Insurance.
+            </p>
+            <a href="mailto:aiden58486@gmail.com?subject=Business%20Analyst%20Opportunity" class="exp-mail-link">
+              <span>Questions? aiden58486@gmail.com</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div id="expTimelineWrap" class="aurem-timeline-wrap">
+            <div class="aurem-rail-bg" aria-hidden="true"></div>
+            <div id="expRailFill" class="aurem-rail-fill" aria-hidden="true"></div>
+            <div id="timelineContainer" class="aurem-timeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SKILLS & EXPERIENCE DEPTH (6 Tabs + Animated 2-Col Cards)
+           ================================================================ -->
+      <section id="skills" class="ed-section" aria-labelledby="skillsHeading">
+        <div class="index-bar">
+          <span class="index-num">(05) CAPABILITIES</span>
+          <span class="index-rule" aria-hidden="true"></span>
+          <span class="index-meta">6 CATEGORIES &bull; TRANSFERABLE</span>
+        </div>
+        <div class="ed-head ed-head-skills">
+          <div>
+            <h2 id="skillsHeading" class="ed-title">Skills &amp;<br /><span class="serif-it">Experience Depth.</span>
+            </h2>
+          </div>
+          <div class="skills-tabs no-print" role="tablist" aria-label="Skill categories">
+            <button type="button" role="tab" aria-selected="true" class="skill-tab active" data-skilltab="ba">BA &amp;
+              Agile</button>
+            <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="qa">QA &amp;
+              Auto</button>
+            <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="ai">AI
+              Skills</button>
+            <button type="button" role="tab" aria-selected="false" class="skill-tab"
+              data-skilltab="domain">Domains</button>
+            <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="tools">Tools &amp;
+              APIs</button>
+            <button type="button" role="tab" aria-selected="false" class="skill-tab"
+              data-skilltab="lang">Languages</button>
+          </div>
+        </div>
+        <div id="skillBarsPanel" class="skills-panel" role="tabpanel"></div>
+      </section>
+
+      <!-- ================================================================
+           CONTACT SECTION (Aurem Ambient Glow + Live Availability)
+           ================================================================ -->
+      <section id="contact" class="ed-section" aria-labelledby="contactHeading">
+        <div class="contact-card">
+          <div class="bento-top-line" aria-hidden="true"></div>
+          <div class="contact-grid">
+            <div>
+              <span class="hero-status-pill contact-status-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                Available for Business Analyst Roles
+              </span>
+              <h2 id="contactHeading" class="contact-title">Got a role in mind?<br /><span class="serif-it">Let's
+                  talk.</span></h2>
+              <p class="contact-sub">Malaysia &bull; Open to Business Analyst &amp; Technical Business Analyst
+                opportunities.</p>
+              <div class="contact-meta">
+                <span>Email: <a href="mailto:aiden58486@gmail.com"><strong>aiden58486@gmail.com</strong></a></span>
+                <span>Mobile: <a href="tel:+60162758068"><strong>+60 16-275 8068</strong></a></span>
+              </div>
+            </div>
+            <div class="contact-actions no-print">
+              <a href="mailto:aiden58486@gmail.com?subject=Business%20Analyst%20Opportunity%20for%20Oh%20Yee%20Peng"
+                class="pill-cta pill-cta-orange">
+                <span>Send Email</span>
+                <span class="pill-arrow pill-arrow-white" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="https://www.linkedin.com/in/aiden-oh-133055184/" target="_blank" rel="noopener noreferrer"
+                class="btn-linkedin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
                 LinkedIn
               </a>
-              <button type="button" class="btn-chip" data-copy-email>Copy Email</button>
+              <button type="button" class="btn-outline" data-copy-phone>Copy Mobile</button>
+              <button type="button" class="btn-outline" data-copy-email>Copy Email</button>
             </div>
           </div>
-
-          <aside class="domain-box" aria-label="Domain experience breakdown">
-            <div class="domain-box-head">
-              <strong>Domain Breakdown</strong>
-              <span>Click to filter</span>
-            </div>
-
-            <button type="button" class="domain-btn" data-domain="ota">
-              <div class="domain-row">
-                <span>Online Travel Agency (OTA)</span>
-                <span>Primary (~4 yrs)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 58%;"></div></div>
-            </button>
-
-            <button type="button" class="domain-btn" data-domain="banking">
-              <div class="domain-row">
-                <span>Banking Portals &amp; Mobile</span>
-                <span>2 Years</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill pass" style="width: 28%;"></div></div>
-            </button>
-
-            <button type="button" class="domain-btn" data-domain="banking">
-              <div class="domain-row">
-                <span>Insurance Core (AS/400)</span>
-                <span>1+ Year</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill steel" style="width: 18%;"></div></div>
-            </button>
-
-            <div class="domain-meta">
-              <div>Location: <strong>Malaysia</strong></div>
-              <div>Languages: <strong>English, Mandarin, BM, Cantonese</strong></div>
-            </div>
-          </aside>
         </div>
-      </div>
-    </section>
-
-    <!-- AI-ASSISTED DELIVERY PIPELINE + PROMPT/OUTPUT INSPECTOR -->
-    <section id="ai-architecture" aria-labelledby="aiArchHeading">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">AI-Assisted Delivery Workflow</span>
-          <h2 id="aiArchHeading" class="section-title">From Requirement to Verified Release in Five Steps.</h2>
-          <p class="section-sub">My daily delivery loop &mdash; click any stage to see what I ask AI and what it produces.</p>
-        </div>
-      </div>
-
-      <div id="blueprintShell" class="blueprint-shell">
-        <div class="bp-topbar">
-          <div>
-            <h3 class="bp-title">How AI Fits Into My Daily BA &amp; QA Delivery</h3>
-            <p class="bp-sub">Click any stage &bull; Human-in-the-loop owns specs &amp; final sign-off.</p>
-          </div>
-          <div class="bp-controls no-print">
-            <button id="bpMotionBtn" type="button" class="bp-motion-btn" aria-pressed="false">Pause motion</button>
-          </div>
-        </div>
-
-        <div class="bp-canvas">
-          <!-- V3 Dynamic 5-Node Pipeline + Gliding Signal Connector -->
-          <div id="bpFlowView" class="bp-flow-view">
-            <div id="bpFlowRow" class="v3-nodes-row" role="tablist" aria-label="AI delivery stages"></div>
-            <div class="v3-connector-stage" aria-hidden="true">
-              <svg class="v3-wave-svg" viewBox="0 0 1000 36" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#2563EB" stop-opacity="0.25" />
-                    <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.85" />
-                    <stop offset="100%" stop-color="#22C55E" stop-opacity="0.35" />
-                  </linearGradient>
-                </defs>
-                <path d="M0 18 Q 125 6, 250 18 T 500 18 T 750 18 T 1000 18" fill="none" stroke="rgba(139,92,246,0.22)" stroke-width="1.5" />
-                <path class="v3-wave-path" d="M0 18 Q 125 6, 250 18 T 500 18 T 750 18 T 1000 18" fill="none" stroke="url(#waveGrad)" stroke-width="2" />
-              </svg>
-              <div id="v3PointerDock" class="v3-pointer-dock">
-                <div class="v3-stem-beam"></div>
-                <div class="v3-orb-pulse"></div>
-                <div class="v3-stem-down"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Side-by-Side Sanitized Prompt & Sample Output Inspector -->
-          <div id="bpInspector" class="bp-inspector" aria-live="polite"></div>
-
-          <div class="v2-bottom-bar">
-            <span class="bp-return-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 14 4 9 9 4" />
-                <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
-              </svg>
-              Sanitized real workflow &bull; Zero provider names or credentials
-            </span>
-            <span class="bp-verified-pill">&#10003; BA / QA Owns Specs &amp; Final Sign-Off</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION (3D GLASS-SHARD CARDS) -->
-    <section id="projects" aria-labelledby="projectsHeading">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Portfolio &amp; Interactive Workflows</span>
-          <h2 id="projectsHeading" class="section-title">Key Work &amp; Verification Flows</h2>
-          <p class="section-sub">Select any 3D glass card to inspect its step-by-step BA &amp; QA workflow.</p>
-        </div>
-        <div class="no-print">
-          <label for="projectSearch" class="skip-link">Search projects</label>
-          <input id="projectSearch" type="search" class="search-input" placeholder="Search Playwright, API, SonarQube..." />
-        </div>
-      </div>
-
-      <div class="controls-row no-print">
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Work</button>
-          <button type="button" class="filter-btn" data-filter="ota" aria-pressed="false">OTA &amp; APIs</button>
-          <button type="button" class="filter-btn" data-filter="qa" aria-pressed="false">Automation &amp; QA</button>
-          <button type="button" class="filter-btn" data-filter="governance" aria-pressed="false">Release &amp; Reporting</button>
-          <button type="button" class="filter-btn" data-filter="banking" aria-pressed="false">Banking &amp; Insurance</button>
-        </div>
-      </div>
-
-      <div id="projectsGrid" class="projects-grid"></div>
-    </section>
-
-    <!-- CAREER TIMELINE -->
-    <section id="experience" aria-labelledby="expHeading">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Career Journey</span>
-          <h2 id="expHeading" class="section-title">Experience &amp; Education</h2>
-        </div>
-        <p class="section-sub">Select any role to expand or collapse details</p>
-      </div>
-      <div id="timelineContainer" class="timeline"></div>
-    </section>
-
-    <!-- SKILLS MATRIX -->
-    <section id="skills" aria-labelledby="skillsHeading">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">Capabilities</span>
-          <h2 id="skillsHeading" class="section-title">Skills &amp; Experience Depth</h2>
-        </div>
-        <div class="skills-tabs no-print" role="tablist" aria-label="Skill categories">
-          <button type="button" role="tab" aria-selected="true" class="skill-tab active" data-skilltab="ba">BA &amp; Agile</button>
-          <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="qa">QA &amp; Auto</button>
-          <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="ai">AI Skills</button>
-          <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="domain">Domains</button>
-          <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="tools">Tools &amp; APIs</button>
-          <button type="button" role="tab" aria-selected="false" class="skill-tab" data-skilltab="lang">Languages</button>
-        </div>
-      </div>
-      <div id="skillBarsPanel" class="shard-panel skills-panel" role="tabpanel"></div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" aria-labelledby="contactHeading">
-      <div class="shard-panel contact-card">
-        <div>
-          <span class="section-eyebrow">Get in Touch</span>
-          <h2 id="contactHeading">Interested in working together?</h2>
-          <p>Malaysia &bull; Open to Business Analyst &amp; Technical Business Analyst roles.</p>
-          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.88rem;color:var(--text-body);">
-            <span>Email: <a href="mailto:aiden58486@gmail.com"><strong>aiden58486@gmail.com</strong></a></span>
-            <span>Mobile: <a href="tel:+60162758068"><strong>+60 16-275 8068</strong></a></span>
-          </div>
-        </div>
-        <div class="contact-actions no-print">
-          <a href="mailto:aiden58486@gmail.com?subject=Business%20Analyst%20Opportunity%20for%20Oh%20Yee%20Peng" class="btn-primary">Send Email</a>
-          <a href="https://www.linkedin.com/in/aiden-oh-133055184/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0A66C2,#0077B5);color:#FFFFFF;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            LinkedIn
-          </a>
-          <button type="button" class="btn-chip" data-copy-phone>Copy Mobile</button>
-          <button type="button" class="btn-chip" data-copy-email>Copy Email</button>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <!-- Floating Back-to-Top Arrow Button -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Oh Yee Peng &bull; Business Analyst Portfolio</span>
+        <span class="footer-clock">Malaysia (MYT): <strong id="mytClock">--:--:--</strong></span>
+        <span>100% Sanitized &bull; Zero Client or Provider Disclosures</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
   <button id="backToTopBtn" type="button" class="back-to-top no-print" aria-label="Back to top" title="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 15l7-7 7 7" />
     </svg>
   </button>
 
-  <!-- Accessible Focus-Trapped Mock Proof Modal (AI Workflow Artifacts) -->
-  <div id="proofModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle" aria-hidden="true">
+  <!-- Accessible Mock Proof Modal -->
+  <div id="proofModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle"
+    aria-hidden="true">
     <div class="modal-dialog proof-dialog">
       <div class="modal-head">
         <div>
-          <span id="proofModalTag" class="section-eyebrow"></span>
+          <span id="proofModalTag" class="ed-eyebrow"></span>
           <h3 id="proofModalTitle" class="modal-title"></h3>
-          <p id="proofModalSub" class="section-sub"></p>
+          <p id="proofModalSub" class="modal-sub"></p>
         </div>
-        <button id="closeProofModalBtn" type="button" class="modal-close-btn" aria-label="Close mock proof" title="Close (Esc)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+        <button id="closeProofModalBtn" type="button" class="modal-close-btn" aria-label="Close mock proof"
+          title="Close (Esc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
-
       <div id="proofStepTabs" class="proof-step-tabs" role="tablist" aria-label="Switch mock proof step"></div>
       <div id="proofModalBody" class="proof-body"></div>
-
       <div class="proof-footer">
-        <span class="proof-disclaimer">&#128274; 100% Synthetic Mock Data &bull; Demonstrates real structure &amp; workflow without disclosing client info</span>
+        <span class="proof-disclaimer">&#128274; 100% Synthetic Mock Data &bull; Demonstrates real structure without
+          disclosing client info</span>
         <div class="proof-nav-btns">
-          <button id="proofPrevBtn" type="button" class="btn-chip">&larr; Prev</button>
-          <button id="proofNextBtn" type="button" class="btn-chip">Next &rarr;</button>
+          <button id="proofPrevBtn" type="button" class="btn-outline">&larr; Prev</button>
+          <button id="proofNextBtn" type="button" class="btn-outline">Next &rarr;</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Accessible Focus-Trapped Project Workflow Modal -->
-  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-head">
-        <div>
-          <span id="modalCategory" class="section-eyebrow"></span>
-          <h3 id="modalTitle" class="modal-title"></h3>
-          <p id="modalPeriod" class="section-sub"></p>
+  <!-- Accessible Project Workflow Modal (Aurem 4-Upgrade Style) -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog aurem-modal-dialog">
+      <div class="modal-top-bar" aria-hidden="true"></div>
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div>
+            <span id="modalCategory" class="modal-eyebrow"></span>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalPeriod" class="modal-sub"></p>
+          </div>
+          <button id="closeModalBtn" type="button" class="modal-close-btn" aria-label="Close modal" title="Close (Esc)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </div>
-        <button id="closeModalBtn" type="button" class="modal-close-btn" aria-label="Close modal" title="Close (Esc)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
 
-      <p id="modalSummary" class="modal-summary"></p>
+        <p id="modalSummary" class="modal-summary"></p>
 
-      <div class="flow-box">
-        <div class="flow-box-head">
-          <strong>Interactive Workflow</strong>
-          <span>Select a stage</span>
+        <div class="flow-box">
+          <div class="modal-sec-divider" style="margin-top:0;">
+            <span>&#10022; Interactive Workflow</span>
+            <span class="rule"></span>
+            <span class="meta">Select a stage</span>
+          </div>
+          <div id="modalFlowSteps" class="flow-steps"></div>
+          <div class="modal-stage-rail" aria-hidden="true">
+            <div id="modalStageFill" class="modal-stage-fill"></div>
+          </div>
+          <div id="modalFlowDetail" class="flow-detail"></div>
         </div>
-        <div id="modalFlowSteps" class="flow-steps"></div>
-        <div id="modalFlowDetail" class="flow-detail"></div>
+
+        <div class="modal-sec-divider">
+          <span>&#10022; Key Deliverables</span>
+          <span class="rule"></span>
+          <span class="meta">BA &amp; QA Output</span>
+        </div>
+        <ul id="modalBullets" class="modal-star-list"></ul>
+
+        <div class="modal-sec-divider">
+          <span>&#10022; Tools &amp; Methods</span>
+          <span class="rule"></span>
+        </div>
+        <div id="modalTags" class="tags-row"></div>
+
+        <div class="modal-case-footer">
+          <span id="modalCaseCounter" class="modal-case-counter"></span>
+          <div class="proof-nav-btns">
+            <button id="modalPrevCaseBtn" type="button" class="btn-outline">&larr; Prev Case</button>
+            <button id="modalNextCaseBtn" type="button" class="btn-outline">Next Case &rarr;</button>
+          </div>
+        </div>
       </div>
-
-      <div class="modal-label">Key Deliverables</div>
-      <ul id="modalBullets" class="modal-bullets"></ul>
-
-      <div class="modal-label">Tools &amp; Methods</div>
-      <div id="modalTags" class="tags-row"></div>
     </div>
   </div>
 
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=20261222b" defer></script>
 </body>
+
 </html>

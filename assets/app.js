@@ -4,6 +4,45 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ========================================================================
+     Editorial 0% -> 100% Preloader Curtain (~0.95s smooth ease-out + failsafe)
+     ======================================================================== */
+  (function initPageLoader() {
+    const loader = document.getElementById("pageLoader");
+    const pctEl = document.getElementById("loaderPct");
+    const fillEl = document.getElementById("loaderFill");
+    if (!loader) return;
+    if (reducedMotion) { loader.remove(); return; }
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (pctEl) pctEl.innerHTML = '100<span class="loader-sym">%</span>';
+      if (fillEl) fillEl.style.width = "100%";
+      setTimeout(() => {
+        loader.classList.add("done");
+        setTimeout(() => loader.remove(), 700);
+      }, 140);
+    };
+
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      if (finished) return;
+      const t = Math.min(1, (now - start) / duration);
+      // Smooth ease-out cubic so it zips up and lands crisply on 100%
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * 100);
+      if (pctEl) pctEl.innerHTML = String(val).padStart(2, "0") + '<span class="loader-sym">%</span>';
+      if (fillEl) fillEl.style.width = val + "%";
+      if (t < 1) requestAnimationFrame(tick);
+      else finish();
+    }
+    requestAnimationFrame(tick);
+    setTimeout(finish, 1800); // Hard failsafe: never blocks the page
+  })();
+
+  /* ========================================================================
      Single-Source Portfolio Data (100% Sanitized & NDA-Safe)
      ======================================================================== */
   const DATA = {
@@ -61,8 +100,8 @@
         outputTitle: "UI ↔ API Diff",
         outputHtml: `
           <div style="font-family:var(--font-mono);font-size:0.75rem;display:grid;gap:8px;">
-            <div class="v2-row-anim"><span class="badge-pass">PASS</span> UI Search Count &harr; <span style="color:#60A5FA;">SearchRsp (24 == 24)</span></div>
-            <div class="v2-row-anim"><span class="badge-pass">PASS</span> UI Net Fare &harr; <span style="color:#60A5FA;">PricingRsp + Promo</span></div>
+            <div class="v2-row-anim"><span class="badge-pass">PASS</span> UI Search Count &harr; <span style="color:#FDBA74;">SearchRsp (24 == 24)</span></div>
+            <div class="v2-row-anim"><span class="badge-pass">PASS</span> UI Net Fare &harr; <span style="color:#FDBA74;">PricingRsp + Promo</span></div>
             <div class="v2-row-anim"><span class="badge-warn">FLAG</span> Seat Fault &rarr; <span style="color:#FDE68A;">Logged w/ raw JSON</span></div>
           </div>`
       },
@@ -452,25 +491,13 @@
     }
   };
 
-  /* ========================================================================
-     Theme Persistence (Platinum Mist Default <-> Full Oxford Dark)
-     ======================================================================== */
-  const themeBtn = document.getElementById("themeToggleBtn");
-  function applyTheme(theme, persist = false) {
-    document.documentElement.setAttribute("data-theme", theme);
-    themeBtn.textContent = theme === "platinum" ? "Dark Portal" : "Light Mode";
-    themeBtn.setAttribute("aria-pressed", String(theme === "oxford"));
-    if (persist) {
-      try { localStorage.setItem("portfolio-api-theme", theme); } catch {}
-    }
+  /* Sticky Nav Reveal on Scroll */
+  const stickyNav = document.getElementById("stickyNav");
+  if (stickyNav) {
+    window.addEventListener("scroll", () => {
+      stickyNav.classList.toggle("visible", window.scrollY > 420);
+    }, { passive: true });
   }
-  const savedTheme = (() => { try { return localStorage.getItem("portfolio-api-theme"); } catch { return null; } })();
-  applyTheme(savedTheme || "oxford", false);
-
-  themeBtn.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "platinum" ? "oxford" : "platinum";
-    applyTheme(next, true);
-  });
 
   /* ========================================================================
      Mobile Navigation Drawer
@@ -510,65 +537,180 @@
     });
     el.addEventListener("mouseleave", () => { el.style.transform = ""; });
   }
-  attachTilt(document.getElementById("heroCard"), 3.5, 2.5);
+  /* Hero Pillar Quick-Filter Jump */
+  document.querySelectorAll("[data-jump-filter]").forEach(el => {
+    el.addEventListener("click", () => { if (typeof setFilter === "function") setFilter(el.dataset.jumpFilter); });
+  });
 
-  (function initHeroCanvas() {
-    const canvas = document.getElementById("heroCanvas");
-    if (!canvas || reducedMotion) return;
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, nodes = [];
-    const mouse = { x: null, y: null };
+  /* ========================================================================
+     Aurem-Style Real-Time WebGL Domain-Warped FBM Crimson Smoke + Ember Dust
+     (Silky GPU billowing wisps, mouse drift, auto-pauses off-screen, 2D fallback)
+     ======================================================================== */
+  (function initHeroSmoke() {
+    const canvas = document.getElementById("heroSmokeCanvas");
+    if (!canvas) return;
+    const host = canvas.closest(".hero-surface");
+    let w = 0, h = 0, rafId = null, isVisible = true;
+    const mouse = { x: 0.55, y: 0.45, tx: 0.55, ty: 0.45 };
 
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      w = canvas.width = rect.width;
-      h = canvas.height = rect.height;
-      const count = Math.min(30, Math.max(14, Math.floor(w / 36)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 1.6 + 1
-      }));
+    if (host && !reducedMotion) {
+      host.addEventListener("mousemove", (e) => {
+        const r = host.getBoundingClientRect();
+        mouse.tx = (e.clientX - r.left) / r.width;
+        mouse.ty = 1.0 - (e.clientY - r.top) / r.height;
+      });
+      host.addEventListener("mouseleave", () => { mouse.tx = 0.55; mouse.ty = 0.45; });
     }
-    canvas.parentElement.addEventListener("mousemove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
-    });
-    canvas.parentElement.addEventListener("mouseleave", () => { mouse.x = null; mouse.y = null; });
 
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(119, 141, 169, 0.55)";
-        ctx.fill();
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const d = Math.hypot(n.x - m.x, n.y - m.y);
-          if (d < 115) {
-            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(119, 141, 169, ${(1 - d / 115) * 0.28})`;
-            ctx.lineWidth = 0.85; ctx.stroke();
-          }
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+
+    if (gl) {
+      const vsSrc = `
+        attribute vec2 a_pos;
+        void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec2 u_mouse;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
         }
-        if (mouse.x !== null) {
-          const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-          if (md < 140) {
-            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - md / 140) * 0.55})`;
-            ctx.lineWidth = 1.05; ctx.stroke();
-          }
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
         }
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.52;
+          mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+          for (int i = 0; i < 5; i++) {
+            v += a * noise(p);
+            p = rot * p * 2.02 + vec2(1.7, 9.2);
+            a *= 0.5;
+          }
+          return v;
+        }
+        void main() {
+          vec2 uv = gl_FragCoord.xy / u_res.xy;
+          vec2 p = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
+          float t = u_time * 0.14;
+
+          /* Subtle mouse offset */
+          vec2 m = (u_mouse - 0.5) * 0.22;
+          vec2 q = vec2(
+            fbm(p * 1.45 + vec2(t * 0.7, -t * 0.45) + m),
+            fbm(p * 1.45 + vec2(-t * 0.5, t * 0.6) + vec2(5.2, 1.3))
+          );
+          vec2 r = vec2(
+            fbm(p * 1.75 + 2.4 * q + vec2(1.7, 9.2) + t * 0.35),
+            fbm(p * 1.75 + 2.4 * q + vec2(8.3, 2.8) - t * 0.28)
+          );
+          float f = fbm(p * 1.5 + 2.2 * r);
+
+          /* Bias richer billowing crimson smoke toward upper-center / right (Aurem style) */
+          float focus = smoothstep(1.35, 0.05, length((uv - vec2(0.62, 0.62)) * vec2(1.15, 1.35)));
+          float smoke = clamp(f * 1.15 + focus * 0.28 - 0.22, 0.0, 1.0);
+          float wisp = smoothstep(0.32, 0.92, smoke);
+          float hot  = smoothstep(0.66, 0.98, smoke * f * 1.35);
+
+          vec3 colObsidian = vec3(0.035, 0.024, 0.028);
+          vec3 colDarkRed  = vec3(0.30, 0.045, 0.040);
+          vec3 colCrimson  = vec3(0.76, 0.125, 0.085);
+          vec3 colEmber    = vec3(0.98, 0.36, 0.15);
+
+          vec3 col = mix(colObsidian, colDarkRed, smoothstep(0.08, 0.52, smoke));
+          col = mix(col, colCrimson, wisp * 0.88);
+          col = mix(col, colEmber, hot * 0.65);
+
+          /* Fine twinkling ember dust specks */
+          vec2 grid = floor(gl_FragCoord.xy / 38.0);
+          vec2 cell = fract(gl_FragCoord.xy / 38.0);
+          float rnd = hash(grid);
+          if (rnd > 0.86) {
+            vec2 sp = vec2(hash(grid + 11.3), fract(hash(grid + 27.1) + u_time * 0.025 * (0.4 + rnd)));
+            float d = length(cell - sp);
+            float tw = 0.45 + 0.55 * sin(u_time * (1.8 + rnd * 3.0) + rnd * 30.0);
+            float spark = smoothstep(0.075, 0.0, d) * tw;
+            col += vec3(1.0, 0.72, 0.52) * spark * 0.85;
+          }
+
+          /* Soft edge vignette to keep left headline razor-readable */
+          float vig = smoothstep(1.25, 0.25, length((uv - vec2(0.55, 0.5)) * vec2(1.1, 1.15)));
+          col *= mix(0.46, 1.04, vig);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      };
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (vs && fs) {
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "a_pos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        const uRes = gl.getUniformLocation(prog, "u_res");
+        const uTime = gl.getUniformLocation(prog, "u_time");
+        const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+        const resizeGL = () => {
+          const rect = host.getBoundingClientRect();
+          const scale = 0.65; /* Smooth fluid look + ultra-low GPU cost */
+          w = Math.max(240, Math.floor(rect.width * scale));
+          h = Math.max(200, Math.floor(rect.height * scale));
+          canvas.width = w;
+          canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        };
+        resizeGL();
+        window.addEventListener("resize", resizeGL, { passive: true });
+
+        const t0 = performance.now();
+        const renderGL = (now) => {
+          mouse.x += (mouse.tx - mouse.x) * 0.04;
+          mouse.y += (mouse.ty - mouse.y) * 0.04;
+          gl.uniform2f(uRes, w, h);
+          gl.uniform1f(uTime, (now - t0) * 0.001 + 4.2);
+          gl.uniform2f(uMouse, mouse.x, mouse.y);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+          if (!reducedMotion && isVisible) rafId = requestAnimationFrame(renderGL);
+        };
+
+        if (reducedMotion) { renderGL(t0); return; }
+        const obs = new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !rafId) rafId = requestAnimationFrame(renderGL);
+          if (!isVisible && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        }, { threshold: 0.02 });
+        obs.observe(host || canvas);
+        rafId = requestAnimationFrame(renderGL);
+        return;
       }
-      requestAnimationFrame(draw);
     }
-    window.addEventListener("resize", resize);
-    resize(); draw();
   })();
 
 
@@ -679,7 +821,7 @@
           <div class="mock-card-bar"><span>SonarQube_Dev_Tracker_v2.14.xlsx (Interactive Demo)</span><span id="sqPctBadge" class="badge-pass">75% DONE</span></div>
           <div class="sq-progress-row">
             <span id="sqCountText">3 of 4 items resolved &bull; Release v2.14.0</span>
-            <div class="bar-track" style="width:140px;height:7px;"><div id="sqBarFill" class="bar-fill" style="width:75%;"></div></div>
+            <div style="width:140px;height:7px;border-radius:999px;background:#262626;overflow:hidden;"><div id="sqBarFill" style="width:75%;height:100%;border-radius:999px;background:linear-gradient(90deg,#C2270F,#FF5A1F,#FDBA74);transition:width 0.3s ease;"></div></div>
           </div>
           <div style="padding:8px 12px;overflow-x:auto;">
             <table class="mini-table">
@@ -768,7 +910,7 @@
         <div class="bp-pane v2-prompt-fade">
           <div class="bp-pane-head">
             <span>WHAT I ASK AI</span>
-            <span style="color:#60A5FA;">${cur.tag}</span>
+            <span style="color:#FDBA74;">${cur.tag}</span>
           </div>
           <pre class="bp-prompt-code">${cur.ask}</pre>
         </div>
@@ -832,66 +974,63 @@
 
 
   const CARD_HOLO_FX = {
-    /* Card 1: Glowing flight orbit & 4 API cloud signal pulses */
+    /* Card 1 (OTA): Coral-Orange orbital API data pulses */
     "api-integration": `
       <svg class="card-holo-fx" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-        <ellipse cx="160" cy="90" rx="68" ry="26" transform="rotate(-14 160 90)" stroke="#38BDF8" stroke-width="1.6" class="fx-dash-flow" />
-        <ellipse cx="160" cy="90" rx="56" ry="20" transform="rotate(24 160 90)" stroke="#60A5FA" stroke-width="1.4" class="fx-dash-flow-rev" />
-        <path d="M90 54 L128 74 M230 54 L192 74 M90 128 L128 106 M230 128 L192 106" stroke="#7DD3FC" stroke-width="1.5" class="fx-dash-flow" />
-        <circle cx="160" cy="90" r="46" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" class="fx-ripple" />
+        <ellipse cx="160" cy="90" rx="76" ry="30" transform="rotate(-18 160 90)" stroke="#FF5A1F" stroke-width="1.6" class="fx-dash-flow" />
+        <ellipse cx="160" cy="90" rx="68" ry="26" transform="rotate(24 160 90)" stroke="#FDBA74" stroke-width="1.4" class="fx-dash-flow-rev" />
+        <path d="M58 56 L112 82 M262 56 L208 82 M58 134 L112 104 M262 134 L208 104" stroke="#FF7A45" stroke-width="1.5" class="fx-dash-flow" />
       </svg>`,
 
-    /* Card 2: Cyan-violet verification scanner beam sweeping across the 3D shield */
+    /* Card 2 (QA): Crisp Emerald verification scanner beam */
     "playwright-e2e": `
       <svg class="card-holo-fx" viewBox="0 0 320 180" fill="none" aria-hidden="true">
+        <g class="fx-scan-beam">
+          <line x1="92" y1="90" x2="228" y2="90" stroke="#34D399" stroke-width="2.2" />
+          <rect x="92" y="78" width="136" height="12" fill="url(#scanGrad)" />
+        </g>
         <defs>
-          <linearGradient id="scanG" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+          <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0" />
+            <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.38" />
           </linearGradient>
         </defs>
-        <g class="fx-scan-beam">
-          <rect x="108" y="88" width="104" height="3" rx="1.5" fill="url(#scanG)" />
-          <rect x="116" y="82" width="88" height="15" fill="url(#scanG)" opacity="0.18" />
-        </g>
-        <ellipse cx="160" cy="96" rx="68" ry="22" transform="rotate(-12 160 96)" stroke="#60A5FA" stroke-width="1.5" class="fx-dash-flow" />
       </svg>`,
 
-    /* Card 3: Glowing data particles dropping into the Meta Pixel funnel + ripple rings */
+    /* Card 3 (QA): Crisp Emerald cascading conversion sparks & rings */
     "meta-pixel": `
       <svg class="card-holo-fx" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-        <circle cx="152" cy="48" r="2.2" fill="#38BDF8" class="fx-drop" />
-        <circle cx="164" cy="44" r="2.6" fill="#60A5FA" class="fx-drop fx-drop-2" />
-        <circle cx="158" cy="52" r="2"   fill="#86EFAC" class="fx-drop fx-drop-3" />
-        <ellipse cx="160" cy="128" rx="52" ry="15" stroke="#38BDF8" stroke-width="1.4" class="fx-ripple" />
-        <ellipse cx="160" cy="128" rx="52" ry="15" stroke="#60A5FA" stroke-width="1.2" class="fx-ripple fx-ripple-2" />
+        <circle cx="152" cy="70" r="2.4" fill="#6EE7B7" class="fx-drop" />
+        <circle cx="166" cy="64" r="2.1" fill="#10B981" class="fx-drop fx-drop-2" />
+        <circle cx="159" cy="74" r="2.3" fill="#34D399" class="fx-drop fx-drop-3" />
+        <ellipse cx="160" cy="128" rx="52" ry="15" stroke="#10B981" stroke-width="1.5" class="fx-ripple" />
+        <ellipse cx="160" cy="128" rx="52" ry="15" stroke="#34D399" stroke-width="1.2" class="fx-ripple fx-ripple-2" />
       </svg>`,
 
-    /* Card 4: Ascending progress sparks rising from the SonarQube bar chart */
+    /* Card 4 (Governance): Champagne Gold rising release sparks */
     "release-governance": `
       <svg class="card-holo-fx" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-        <circle cx="176" cy="128" r="2.2" fill="#38BDF8" class="fx-rise" />
-        <circle cx="192" cy="116" r="2.4" fill="#60A5FA" class="fx-rise fx-rise-2" />
-        <circle cx="208" cy="102" r="2.6" fill="#86EFAC" class="fx-rise fx-rise-3" />
-        <path d="M148 72 L188 58 M148 92 L188 78" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" class="fx-dash-flow" />
+        <circle cx="176" cy="128" r="2.2" fill="#F59E0B" class="fx-rise" />
+        <circle cx="192" cy="116" r="2.4" fill="#FBBF24" class="fx-rise fx-rise-2" />
+        <circle cx="208" cy="102" r="2.6" fill="#FDE68A" class="fx-rise fx-rise-3" />
+        <path d="M148 72 L188 58 M148 92 L188 78" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" class="fx-dash-flow" />
       </svg>`,
 
-    /* Card 5: Biometric fingerprint radar rings pulsing out from the smartphone */
+    /* Card 5 (Banking): Deep Institutional Teal biometric radar */
     "banking-sit": `
       <svg class="card-holo-fx" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-        <ellipse cx="132" cy="108" rx="22" ry="13" transform="rotate(-18 132 108)" stroke="#38BDF8" stroke-width="1.8" class="fx-ripple" />
-        <ellipse cx="132" cy="108" rx="22" ry="13" transform="rotate(-18 132 108)" stroke="#60A5FA" stroke-width="1.4" class="fx-ripple fx-ripple-2" />
-        <circle cx="132" cy="108" r="3" fill="#7DD3FC" class="fx-led" />
+        <ellipse cx="132" cy="108" rx="22" ry="13" transform="rotate(-18 132 108)" stroke="#14B8A6" stroke-width="1.8" class="fx-ripple" />
+        <ellipse cx="132" cy="108" rx="22" ry="13" transform="rotate(-18 132 108)" stroke="#2DD4BF" stroke-width="1.4" class="fx-ripple fx-ripple-2" />
+        <circle cx="132" cy="108" r="3" fill="#5EEAD4" class="fx-led" />
       </svg>`,
 
-    /* Card 6: Breathing AS/400 server LEDs + protective umbrella shield halo */
+    /* Card 6 (Insurance): Deep Institutional Teal server LEDs & halo */
     "insurance-as400": `
       <svg class="card-holo-fx" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-        <circle cx="130" cy="134" r="2.5" fill="#38BDF8" class="fx-led" />
-        <circle cx="144" cy="142" r="2.5" fill="#86EFAC" class="fx-led fx-led-2" />
-        <circle cx="182" cy="138" r="2.5" fill="#60A5FA" class="fx-led fx-led-3" />
-        <circle cx="170" cy="92"  r="26"  stroke="#38BDF8" stroke-width="1.4" class="fx-ripple" />
+        <circle cx="130" cy="134" r="2.5" fill="#14B8A6" class="fx-led" />
+        <circle cx="144" cy="142" r="2.5" fill="#5EEAD4" class="fx-led fx-led-2" />
+        <circle cx="182" cy="138" r="2.5" fill="#2DD4BF" class="fx-led fx-led-3" />
+        <circle cx="170" cy="92"  r="26"  stroke="#14B8A6" stroke-width="1.4" class="fx-ripple" />
       </svg>`
   };
 
@@ -922,25 +1061,17 @@
       return;
     }
 
-    projectsGrid.innerHTML = list.map(p => `
-      <button type="button" class="shard-card project-card" data-id="${p.id}" data-cat="${p.category}" aria-haspopup="dialog">
-        <div class="card-thumb-wrap">
-          <span class="card-emblem" aria-hidden="true">${CARD_EMBLEMS[p.id] || ""}</span>
-          <img class="card-thumb" src="${p.thumb}" alt="${p.title}" loading="lazy" width="900" height="506" />
-          ${CARD_HOLO_FX[p.id] || ""}
-        </div>
+    projectsGrid.innerHTML = list.map((p, idx) => `
+      <button type="button" class="project-card" data-id="${p.id}" data-cat="${p.category}" aria-haspopup="dialog">
         <div class="card-body">
           <div>
-            <div class="card-meta">
-              <span class="card-badge cat-${p.category}">${p.categoryLabel}</span>
-              <span class="card-period">${p.period.split("•")[0].trim()}</span>
-            </div>
+            <div class="card-kicker cat-${p.category}">${p.categoryLabel} &bull; ${p.period.split("•")[0].trim()}</div>
             <h3 class="card-title">${p.title}</h3>
             <p class="card-desc">${p.summary}</p>
           </div>
           <div class="card-footer">
             <div class="tags-row">
-              ${p.tags.map(t => `<span class="tag-chip">${t}</span>`).join("")}
+              ${p.tags.slice(0, 3).map(t => `<span class="aurem-card-pill">${t}</span>`).join("")}
             </div>
             <div class="card-cta">
               <span>Inspect ${p.flow.length}-step workflow</span>
@@ -948,12 +1079,85 @@
             </div>
           </div>
         </div>
+        <span class="card-ghost-num" aria-hidden="true">${String(idx + 1).padStart(2, "0")}</span>
       </button>
     `).join("");
 
     projectsGrid.querySelectorAll(".project-card").forEach(btn => {
       attachTilt(btn, 4.5, 3.5);
-      btn.addEventListener("click", () => openModal(btn.dataset.id, btn));
+      btn.addEventListener("click", (e) => {
+        if (wasRailDragged) { e.preventDefault(); return; }
+        openModal(btn.dataset.id, btn);
+      });
+    });
+
+    projectsGrid.scrollTo({ left: 0, behavior: "auto" });
+    updateRailProgress(list.length);
+  }
+
+  /* Horizontal Rail Arrows, Progress Bar & Mouse Click-Drag */
+  const projPrevBtn = document.getElementById("projPrevBtn");
+  const projNextBtn = document.getElementById("projNextBtn");
+  const projRailFill = document.getElementById("projRailFill");
+  const projRailCount = document.getElementById("projRailCount");
+  let wasRailDragged = false;
+
+  function updateRailProgress(explicitTotal) {
+    if (!projectsGrid) return;
+    const total = explicitTotal !== undefined ? explicitTotal : projectsGrid.querySelectorAll(".project-card").length;
+    const maxScroll = Math.max(0, projectsGrid.scrollWidth - projectsGrid.clientWidth);
+    const ratio = maxScroll > 2 ? projectsGrid.scrollLeft / maxScroll : 1;
+    const pct = maxScroll > 2 ? Math.max(16, Math.round(ratio * 100)) : 100;
+    if (projRailFill) projRailFill.style.width = pct + "%";
+    if (projRailCount) {
+      const curr = total ? Math.min(total, Math.max(1, Math.round(ratio * (total - 1)) + 1)) : 0;
+      projRailCount.textContent = `${String(curr).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+    if (projPrevBtn) projPrevBtn.disabled = projectsGrid.scrollLeft <= 4;
+    if (projNextBtn) projNextBtn.disabled = maxScroll <= 4 || projectsGrid.scrollLeft >= maxScroll - 4;
+  }
+
+  if (projectsGrid) {
+    projectsGrid.addEventListener("scroll", () => updateRailProgress(), { passive: true });
+    window.addEventListener("resize", () => updateRailProgress(), { passive: true });
+    const scrollByCard = (dir) => {
+      const card = projectsGrid.querySelector(".project-card");
+      const step = card ? card.offsetWidth + 18 : 370;
+      projectsGrid.scrollBy({ left: dir * step, behavior: reducedMotion ? "auto" : "smooth" });
+    };
+    if (projPrevBtn) projPrevBtn.addEventListener("click", () => scrollByCard(-1));
+    if (projNextBtn) projNextBtn.addEventListener("click", () => scrollByCard(1));
+
+    /* Mouse Wheel -> Horizontal Rail Scroll (releases to vertical page scroll at start/end) */
+    projectsGrid.addEventListener("wheel", (e) => {
+      const maxScroll = projectsGrid.scrollWidth - projectsGrid.clientWidth;
+      if (maxScroll <= 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const goingRight = e.deltaY > 0;
+      const atStart = projectsGrid.scrollLeft <= 1;
+      const atEnd = projectsGrid.scrollLeft >= maxScroll - 1;
+      if ((goingRight && !atEnd) || (!goingRight && !atStart)) {
+        e.preventDefault();
+        projectsGrid.scrollBy({ left: e.deltaY * 1.35, behavior: "auto" });
+      }
+    }, { passive: false });
+
+    let isDown = false, startX = 0, startScroll = 0;
+    projectsGrid.addEventListener("mousedown", (e) => {
+      isDown = true; wasRailDragged = false;
+      startX = e.pageX; startScroll = projectsGrid.scrollLeft;
+      projectsGrid.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) wasRailDragged = true;
+      projectsGrid.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false;
+      projectsGrid.classList.remove("dragging");
+      setTimeout(() => { wasRailDragged = false; }, 60);
     });
   }
 
@@ -1069,42 +1273,80 @@
   });
 
   /* ========================================================================
-     Career Timeline & Skills Matrix
+     Career Timeline (Aurem Sticky + Scroll-Illuminated Vertical Rail)
      ======================================================================== */
+  const TIMELINE_PILLS = [
+    ["OTA / Travel", "BA + QA", "12 Releases/Yr", "Playwright E2E"],
+    ["Scrum.org", "PSM I Certified"],
+    ["Corporate Banking", "2 Years", "Web & Mobile SIT"],
+    ["Life Insurance", "AS/400 IL", "1+ Year"],
+    ["Hong Leong Bank", "Business Finance Degree"]
+  ];
+
   const timelineContainer = document.getElementById("timelineContainer");
+  const expWrap = document.getElementById("expTimelineWrap");
+  const expRailFill = document.getElementById("expRailFill");
+
+  function updateTimelineScroll() {
+    if (!expWrap || !expRailFill || !timelineContainer) return;
+    const steps = timelineContainer.querySelectorAll(".aurem-step");
+    if (!steps.length) return;
+
+    const triggerY = window.innerHeight * 0.62;
+    const wrapRect = expWrap.getBoundingClientRect();
+    let maxFill = 0;
+
+    steps.forEach((step, idx) => {
+      const node = step.querySelector(".aurem-node");
+      const nRect = node.getBoundingClientRect();
+      const isLit = idx === 0 || nRect.top <= triggerY;
+      step.classList.toggle("lit", isLit);
+      if (isLit) {
+        const relY = (nRect.top + nRect.height / 2) - wrapRect.top - 18;
+        if (relY > maxFill) maxFill = relY;
+      }
+    });
+
+    const maxRail = Math.max(0, expWrap.offsetHeight - 42);
+    const liveProgress = Math.max(maxFill, Math.min(maxRail, triggerY - wrapRect.top - 18));
+    expRailFill.style.height = Math.max(0, Math.min(maxRail, liveProgress)) + "px";
+  }
+
   function renderTimeline() {
-    timelineContainer.innerHTML = DATA.timeline.map((item, idx) => `
-      <div class="timeline-item">
-        <span class="timeline-dot ${idx === 0 ? "current" : ""}" aria-hidden="true"></span>
-        <button type="button" class="shard-card timeline-btn" data-tidx="${idx}" aria-expanded="${item.open}">
-          <div class="timeline-head">
-            <div>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                <h3 class="timeline-role">${item.role}</h3>
-                <span class="card-badge">${item.badge}</span>
-              </div>
-              <p class="timeline-org">${item.org}</p>
-            </div>
-            <div class="timeline-right">
-              <span>${item.period}</span>
-              <span aria-hidden="true">${item.open ? "▲" : "▼"}</span>
-            </div>
-          </div>
-          <ul class="timeline-list" ${item.open ? "" : "hidden"}>
+    timelineContainer.innerHTML = DATA.timeline.map((item, idx) => {
+      const pills = TIMELINE_PILLS[idx] || [item.badge];
+      const hasMore = item.points.length > 1;
+      return `
+        <article class="aurem-step ${idx === 0 ? "lit" : ""}">
+          <span class="aurem-node" aria-hidden="true"></span>
+          <span class="aurem-period">${item.period}</span>
+          <h3 class="aurem-role">${item.role}</h3>
+          <p class="aurem-org">${item.org}</p>
+          ${!item.open ? `<p class="aurem-summary">${item.points[0]}</p>` : ""}
+          <ul class="aurem-list" ${item.open ? "" : "hidden"}>
             ${item.points.map(pt => `<li>${pt}</li>`).join("")}
           </ul>
-        </button>
-      </div>
-    `).join("");
+          <div class="aurem-pills-row">
+            ${pills.map(p => `<span class="aurem-pill">${p}</span>`).join("")}
+            ${hasMore ? `<button type="button" class="aurem-toggle-btn" data-tidx="${idx}" aria-expanded="${item.open}">${item.open ? "Hide details −" : "More details +"}</button>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
 
-    timelineContainer.querySelectorAll(".timeline-btn").forEach(btn => {
+    timelineContainer.querySelectorAll(".aurem-toggle-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.tidx);
         DATA.timeline[idx].open = !DATA.timeline[idx].open;
         renderTimeline();
       });
     });
+
+    requestAnimationFrame(updateTimelineScroll);
   }
+
+  window.addEventListener("scroll", updateTimelineScroll, { passive: true });
+  window.addEventListener("resize", updateTimelineScroll, { passive: true });
 
   const skillsPanel = document.getElementById("skillBarsPanel");
   function renderSkills(tabKey) {
@@ -1137,12 +1379,15 @@
   });
 
   /* ========================================================================
-     Accessible Focus-Trapped Project Modal
+     Accessible Focus-Trapped Project Modal (Aurem 4-Upgrade Controller)
      ======================================================================== */
   const modal = document.getElementById("detailModal");
   const modalDialog = modal.querySelector(".modal-dialog");
   const closeModalBtn = document.getElementById("closeModalBtn");
+  const modalPrevCaseBtn = document.getElementById("modalPrevCaseBtn");
+  const modalNextCaseBtn = document.getElementById("modalNextCaseBtn");
   let activeProject = null;
+  let activeProjectIdx = 0;
   let activeStepIdx = 0;
   let lastTriggerEl = null;
 
@@ -1150,30 +1395,44 @@
     if (!activeProject) return;
     const stepsEl = document.getElementById("modalFlowSteps");
     const detailEl = document.getElementById("modalFlowDetail");
+    const fillEl = document.getElementById("modalStageFill");
     stepsEl.innerHTML = activeProject.flow.map((f, i) => `
       <button type="button" class="flow-step-btn ${i === activeStepIdx ? "active" : ""}" data-fidx="${i}" aria-pressed="${i === activeStepIdx}">
         ${f.step}
       </button>
     `).join("");
+    if (fillEl) fillEl.style.width = ((activeStepIdx + 1) / activeProject.flow.length * 100) + "%";
+    detailEl.style.animation = "none";
+    void detailEl.offsetWidth;
+    detailEl.style.animation = "";
     detailEl.innerHTML = `<span class="flow-stage-count">Stage ${activeStepIdx + 1} of ${activeProject.flow.length}</span>${activeProject.flow[activeStepIdx].detail}`;
     stepsEl.querySelectorAll(".flow-step-btn").forEach(btn => {
       btn.addEventListener("click", () => { activeStepIdx = Number(btn.dataset.fidx); renderModalFlow(); });
     });
   }
 
-  function openModal(id, triggerEl) {
-    const p = DATA.projects.find(x => x.id === id);
+  function renderModalProject(idx) {
+    activeProjectIdx = (idx + DATA.projects.length) % DATA.projects.length;
+    const p = DATA.projects[activeProjectIdx];
     if (!p) return;
     activeProject = p;
     activeStepIdx = 0;
-    lastTriggerEl = triggerEl || document.activeElement;
     document.getElementById("modalCategory").textContent = p.categoryLabel;
     document.getElementById("modalTitle").textContent = p.title;
     document.getElementById("modalPeriod").textContent = p.period;
     document.getElementById("modalSummary").textContent = p.summary;
-    document.getElementById("modalBullets").innerHTML = p.bullets.map(b => `<li>${b}</li>`).join("");
-    document.getElementById("modalTags").innerHTML = p.tags.map(t => `<span class="tag-chip">${t}</span>`).join("");
+    document.getElementById("modalBullets").innerHTML = p.bullets.map(b => `<li><span class="star" aria-hidden="true">&#10022;</span><span>${b}</span></li>`).join("");
+    document.getElementById("modalTags").innerHTML = p.tags.map(t => `<span class="aurem-card-pill">${t}</span>`).join("");
+    const counterEl = document.getElementById("modalCaseCounter");
+    if (counterEl) counterEl.textContent = `CASE ${String(activeProjectIdx + 1).padStart(2, "0")} / ${String(DATA.projects.length).padStart(2, "0")}`;
     renderModalFlow();
+  }
+
+  function openModal(id, triggerEl) {
+    const idx = DATA.projects.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    lastTriggerEl = triggerEl || document.activeElement;
+    renderModalProject(idx);
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -1189,12 +1448,18 @@
   }
 
   closeModalBtn.addEventListener("click", closeModal);
+  if (modalPrevCaseBtn) modalPrevCaseBtn.addEventListener("click", () => renderModalProject(activeProjectIdx - 1));
+  if (modalNextCaseBtn) modalNextCaseBtn.addEventListener("click", () => renderModalProject(activeProjectIdx + 1));
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (modal.classList.contains("open")) closeModal();
       if (mobileDrawer.classList.contains("open")) setDrawer(false);
       return;
+    }
+    if (modal.classList.contains("open")) {
+      if (e.key === "ArrowRight") { renderModalProject(activeProjectIdx + 1); return; }
+      if (e.key === "ArrowLeft")  { renderModalProject(activeProjectIdx - 1); return; }
     }
     if (e.key === "Tab" && modal.classList.contains("open")) {
       const focusable = modalDialog.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
@@ -1240,6 +1505,23 @@
   const backToTopBtn = document.getElementById("backToTopBtn");
   window.addEventListener("scroll", () => { backToTopBtn.classList.toggle("show", window.scrollY > 280); }, { passive: true });
   backToTopBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }); });
+
+  /* Live Malaysia Local Time (MYT / Asia/Kuala_Lumpur) in Footer */
+  const mytClock = document.getElementById("mytClock");
+  if (mytClock) {
+    const updateClock = () => {
+      try {
+        mytClock.textContent = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kuala_Lumpur",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+        }).format(new Date());
+      } catch {
+        mytClock.textContent = new Date().toLocaleTimeString();
+      }
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
 
   renderProjects();
   renderTimeline();
