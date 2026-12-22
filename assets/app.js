@@ -1523,6 +1523,332 @@
     setInterval(updateClock, 1000);
   }
 
+  /* ========================================================================
+     (03) Guided BA & API Log Walkthrough Modal Controller (3 Realistic Screens)
+     ======================================================================== */
+  (function initLiveDemo() {
+    const dModal = document.getElementById("demoModal");
+    if (!dModal) return;
+    const dDialog = dModal.querySelector(".modal-dialog");
+    const closeBtn = document.getElementById("closeDemoModalBtn");
+    const caseBtnsEl = document.getElementById("demoCaseBtns");
+    const caseStageEl = document.getElementById("demoCaseStage");
+    let activeCaseIdx = 0;
+    let activeState = "bug";
+    let lastDemoTrigger = null;
+
+    const GUIDED_CASES = [
+      {
+        label: "01 · Promo Fare Mismatch",
+        req: "AC-01: Search result cards must display the lowest net promo fare (baseFare - promoDiscount) and show the original fare struck through.",
+        uiBug: { title: "KUL → SIN • SkyDemo Air", shown: "MYR 368.00", sub: "Promo badge missing (mapped to baseFare instead of netTotal)", badge: "UI MISMATCH", badgeCls: "badge-warn" },
+        uiFixed: { title: "KUL → SIN • SkyDemo Air", shown: "MYR 348.00", sub: "Was MYR 368.00 • -MYR 20 Promo applied accurately", badge: "MATCHES API", badgeCls: "badge-pass" },
+        jsonTitle: "Server_API_PricingRsp.json",
+        jsonBug: `{
+  <span class="jk">"route"</span>: <span class="js">"KUL-SIN"</span>,
+  <span class="jk">"pricing"</span>: {
+    <span class="jk">"currency"</span>: <span class="js">"MYR"</span>,
+    <span class="jk">"baseFare"</span>: <span class="jw">368.00</span>, <span class="jw">// UI accidentally bound here</span>
+    <span class="jk">"promoDiscount"</span>: <span class="jn">-20.00</span>,
+    <span class="jk">"netTotal"</span>: <span class="jg">348.00</span> <span class="jg">// Expected UI display</span>
+  }
+}`,
+        jsonFixed: `{
+  <span class="jk">"route"</span>: <span class="js">"KUL-SIN"</span>,
+  <span class="jk">"pricing"</span>: {
+    <span class="jk">"currency"</span>: <span class="js">"MYR"</span>,
+    <span class="jk">"baseFare"</span>: <span class="jn">368.00</span>,
+    <span class="jk">"promoDiscount"</span>: <span class="jg">-20.00</span>,
+    <span class="jk">"netTotal"</span>: <span class="jg">348.00</span> <span class="jg">// UI == 348.00 PASS</span>
+  }
+}`,
+        verdictBug: { badge: "DEFECT CAUGHT • UI MAPPING", cls: "badge-warn", text: "Backend API returned the correct netTotal (348.00), but frontend card bound to baseFare (368.00)." },
+        verdictFixed: { badge: "VERIFIED PASS • LIVE UAT", cls: "badge-pass", text: "Frontend card now displays MYR 348.00 with MYR 368.00 struck through, matching PricingRsp.netTotal." },
+        jiraBug: "[DEMO-1042] UI Mapping Bug — Search card displays baseFare (368.00) instead of netTotal (348.00).\nExpected: Bind primary price to pricing.netTotal and show pricing.baseFare as strikethrough when promoDiscount < 0.\nProof: Attached Server_API_PricingRsp.json + Playwright UAT screenshot.",
+        jiraFixed: "[DEMO-1042] Verified Fixed on UAT — UI card (MYR 348.00) matches PricingRsp.netTotal (348.00). Regression check added to Playwright suite."
+      },
+      {
+        label: "02 · Exit-Row Infant Rule",
+        req: "AC-02: Passengers travelling with an infant must be blocked from selecting emergency exit-row seats, with a clear UI tooltip before calling SeatAssign.",
+        uiBug: { title: "Seat Map • Row 14A (Exit Row)", shown: "Selectable (No Guard)", sub: "Infant passenger allowed to click 14A -> triggers raw API 422 error", badge: "SPEC GAP", badgeCls: "badge-warn" },
+        uiFixed: { title: "Seat Map • Row 14A (Exit Row)", shown: "Disabled + Tooltip", sub: "\"Exit-row seats unavailable for infant travellers\" shown pre-click", badge: "RULE ENFORCED", badgeCls: "badge-pass" },
+        jsonTitle: "POST /v2/mock-air/seat-assign",
+        jsonBug: `{
+  <span class="jk">"bookingRef"</span>: <span class="js">"DEMO-8841"</span>,
+  <span class="jk">"seat"</span>: <span class="js">"14A"</span>,
+  <span class="jk">"isExitRow"</span>: <span class="jw">true</span>,
+  <span class="jk">"withInfant"</span>: <span class="jw">true</span>, <span class="jw">// Safety conflict!</span>
+  <span class="jk">"apiStatus"</span>: <span class="jw">"422 SEAT_SAFETY_RESTRICTED"</span>
+}`,
+        jsonFixed: `{
+  <span class="jk">"bookingRef"</span>: <span class="js">"DEMO-8841"</span>,
+  <span class="jk">"seat"</span>: <span class="js">"12C"</span>,
+  <span class="jk">"isExitRow"</span>: <span class="jg">false</span>,
+  <span class="jk">"withInfant"</span>: <span class="jn">true</span>,
+  <span class="jk">"apiStatus"</span>: <span class="jg">"200 SEAT_CONFIRMED"</span>
+}`,
+        verdictBug: { badge: "GAP CAUGHT • PRE-DEV SPEC", cls: "badge-warn", text: "Supplier API rejects exit-row + infant with 422, but UI spec had no client-side guard or tooltip." },
+        verdictFixed: { badge: "VERIFIED PASS • GUARD ACTIVE", cls: "badge-pass", text: "Exit-row seats disable automatically when pax.withInfant === true; zero 422 errors during UAT." },
+        jiraBug: "[DEMO-1088] Pre-Dev Spec Gap — Block exit-row seat selection when withInfant == true.\nAction: Disable seats where isExitRow == true on UI & display safety tooltip; map 422 SEAT_SAFETY_RESTRICTED as fallback.",
+        jiraFixed: "[DEMO-1088] Verified on UAT — Exit-row seats locked for infant pax with clear tooltip; standard seat 12C confirmed (200)."
+      },
+      {
+        label: "03 · Credit Balance Boundary",
+        req: "AC-03: Partner checkout must succeed whenever available partnerCredit is greater than or equal to (>=) totalFare, including exact-match balance.",
+        uiBug: { title: "Partner Checkout • Exact Balance", shown: "Blocked (Insufficient)", sub: "partnerCredit (200.00) == totalFare (200.00) wrongly rejected by '>' check", badge: "BOUNDARY BUG", badgeCls: "badge-warn" },
+        uiFixed: { title: "Partner Checkout • Exact Balance", shown: "Checkout Allowed", sub: "partnerCredit (200.00) >= totalFare (200.00) approved cleanly", badge: "BOUNDARY OK", badgeCls: "badge-pass" },
+        jsonTitle: "BalanceCheckRsp.json",
+        jsonBug: `{
+  <span class="jk">"partnerCredit"</span>: <span class="jw">200.00</span>,
+  <span class="jk">"totalFare"</span>: <span class="jw">200.00</span>, <span class="jw">// Exact boundary: 200 == 200</span>
+  <span class="jk">"ruleUsed"</span>: <span class="jw">"credit > fare"</span>,
+  <span class="jk">"allowed"</span>: <span class="jw">false</span>
+}`,
+        jsonFixed: `{
+  <span class="jk">"partnerCredit"</span>: <span class="jg">200.00</span>,
+  <span class="jk">"totalFare"</span>: <span class="jg">200.00</span>, <span class="jg">// Exact match passes</span>
+  <span class="jk">"ruleUsed"</span>: <span class="jg">"credit >= fare"</span>,
+  <span class="jk">"allowed"</span>: <span class="jg">true</span>
+}`,
+        verdictBug: { badge: "DEFECT CAUGHT • EDGE CASE", cls: "badge-warn", text: "Logic used strict '>' instead of '>=', blocking valid orders when balance exactly equalled the fare." },
+        verdictFixed: { badge: "VERIFIED PASS • BOUNDARY OK", cls: "badge-pass", text: "Boundary test (200.00 == 200.00) passes cleanly and edge case is codified in regression checks." },
+        jiraBug: "[DEMO-1104] Boundary Logic Defect — Partner balance check rejects exact match (200.00 == 200.00).\nFix: Update condition from (partnerCredit > totalFare) to (partnerCredit >= totalFare) and add boundary unit/UAT test.",
+        jiraFixed: "[DEMO-1104] Verified Fixed — Exact-match checkout (200.00 == 200.00) succeeds; 199.99 still properly blocked."
+      }
+    ];
+
+    function renderGuidedCase() {
+      const c = GUIDED_CASES[activeCaseIdx];
+      const isBug = activeState === "bug";
+      const ui = isBug ? c.uiBug : c.uiFixed;
+      const v = isBug ? c.verdictBug : c.verdictFixed;
+      const jiraTxt = isBug ? c.jiraBug : c.jiraFixed;
+
+      caseBtnsEl.innerHTML = GUIDED_CASES.map((item, i) => `
+        <button type="button" class="demo-case-btn ${i === activeCaseIdx ? "active" : ""}" data-cidx="${i}">${item.label}</button>
+      `).join("");
+      caseBtnsEl.querySelectorAll(".demo-case-btn").forEach(b => {
+        b.addEventListener("click", () => { activeCaseIdx = Number(b.dataset.cidx); renderGuidedCase(); });
+      });
+
+      dModal.querySelectorAll(".demo-state-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.demoState === activeState);
+      });
+
+      const mockUrls = [
+        "uat.skydemo-travel.com/flights/search?from=KUL&to=SIN",
+        "uat.skydemo-travel.com/flights/seats?ref=DEMO-8841",
+        "uat.skydemo-travel.com/partner/checkout?order=DEMO-1104"
+      ];
+      const uatBarHtml = `
+        <div class="uat-mini-bar" aria-hidden="true">
+          <div class="uat-mini-dots"><span class="uat-dot uat-d1"></span><span class="uat-dot uat-d2"></span><span class="uat-dot uat-d3"></span></div>
+          <div class="uat-mini-url">${mockUrls[activeCaseIdx] || mockUrls[0]}</div>
+        </div>`;
+
+      let uiMockHtml = "";
+      if (activeCaseIdx === 0) {
+        uiMockHtml = `${uatBarHtml}
+          <div class="flight-mock-wrap">
+            <div class="flight-mock-card ${isBug ? "is-bug" : "is-ok"}">
+              <div class="fm-head-row">
+                <div class="fm-airline">
+                  <span class="fm-logo">SD</span>
+                  <div>
+                    <div class="fm-airline-name">SkyDemo Air</div>
+                    <div class="fm-fare-cls">Economy Lite</div>
+                  </div>
+                </div>
+                <div class="fm-badges">
+                  <span class="fm-badge-hot">Selling fast!</span>
+                  ${isBug ? `<span class="fm-badge-miss">Lowest price! missing</span>` : `<span class="fm-badge-low">Lowest price!</span>`}
+                </div>
+              </div>
+              <div class="fm-route-strip">
+                <div class="fm-leg">
+                  <div class="fm-pt"><div class="fm-code">KUL T1</div><div class="fm-time">05:20 PM</div></div>
+                  <div class="fm-mid"><span class="fm-direct">Direct</span><span class="fm-dur">01h 15m</span></div>
+                  <div class="fm-pt"><div class="fm-code">SIN</div><div class="fm-time">06:35 PM</div></div>
+                </div>
+                <div class="fm-price-col ${isBug ? "bug" : "ok"}">
+                  ${!isBug ? `<span class="fm-strike">MYR 368.00</span>` : ""}
+                  <div class="fm-price ${isBug ? "bug" : "ok"}">${isBug ? "MYR 368.00" : "MYR 348.00"}</div>
+                  <button type="button" id="fmDetailsBtn" class="fm-details-btn" aria-expanded="true">More Details &#9652;</button>
+                </div>
+              </div>
+              <div id="fmDrawer" class="fm-drawer">
+                <div style="font-weight:700;color:#FFFFFF;">Departing 25 Feb 2027 to Singapore</div>
+                <div class="fm-leg-detail">
+                  <div style="font-family:var(--font-mono);font-size:0.69rem;color:#B8B8B8;">05:20 PM<br/>25 Feb</div>
+                  <div class="fm-dot-line"><span class="fm-dot"></span><span class="fm-vline"></span><span class="fm-dot"></span></div>
+                  <div>
+                    <div style="color:#FFFFFF;font-weight:700;">Kuala Lumpur (KUL T1)</div>
+                    <div class="fm-bag-meta">
+                      SkyDemo Air SD613 &bull; Cabin: Economy (Q)<br/>
+                      Check-in: 25 KG (adult) &bull; Hand carry: 7 KG
+                    </div>
+                    <div style="color:#FFFFFF;font-weight:700;margin-top:6px;">Singapore Changi (SIN) &bull; 06:35 PM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fm-diff-strip ${isBug ? "bug" : "ok"}">
+              <span>${isBug ? "&#9888; UI: MYR 368.00 &ne; API netTotal: MYR 348.00" : "&#10003; UI: MYR 348.00 == API netTotal: MYR 348.00"}</span>
+              <span>${isBug ? "+MYR 20" : "PROMO OK"}</span>
+            </div>
+          </div>`;
+      } else if (activeCaseIdx === 1) {
+        uiMockHtml = `${uatBarHtml}
+          <div class="flight-mock-wrap">
+            <div class="flight-mock-card ${isBug ? "is-bug" : "is-ok"}">
+              <div class="seat-head-bar">
+                <span class="seat-pax-pill">Pax: 1 Adult + 1 Infant</span>
+                <span>Cabin Seat Map &bull; SD613</span>
+              </div>
+              <div class="seat-grid-rows">
+                <div class="seat-row">
+                  <span class="seat-row-lbl">Row 12</span>
+                  <span class="seat-cell">12A</span>
+                  <span class="seat-cell">12B</span>
+                  <span class="seat-cell ${!isBug ? "is-sel" : ""}">12C${!isBug ? " ✓" : ""}</span>
+                  <span class="seat-aisle"></span>
+                  <span class="seat-cell">12D</span>
+                  <span class="seat-cell">12E</span>
+                  <span class="seat-cell">12F</span>
+                </div>
+                <div class="seat-row">
+                  <span class="seat-row-lbl" style="color:#FDBA74;">Row 14</span>
+                  <span class="seat-cell ${isBug ? "is-bad" : "is-locked"}">${isBug ? "14A!" : "🔒"}</span>
+                  <span class="seat-cell ${isBug ? "" : "is-locked"}">${isBug ? "14B" : "🔒"}</span>
+                  <span class="seat-cell ${isBug ? "" : "is-locked"}">${isBug ? "14C" : "🔒"}</span>
+                  <span class="seat-aisle">EXIT</span>
+                  <span class="seat-cell ${isBug ? "" : "is-locked"}">${isBug ? "14D" : "🔒"}</span>
+                  <span class="seat-cell ${isBug ? "" : "is-locked"}">${isBug ? "14E" : "🔒"}</span>
+                  <span class="seat-cell ${isBug ? "" : "is-locked"}">${isBug ? "14F" : "🔒"}</span>
+                </div>
+              </div>
+              <div class="seat-tooltip">
+                ${isBug
+                  ? `<strong style="color:#FCA5A5;">Raw Error Toast:</strong> 422 SEAT_SAFETY_RESTRICTED (UI allowed clicking Exit Row 14A)`
+                  : `<strong style="color:#86EFAC;">UI Guard Tooltip:</strong> Exit-row seats disabled for infant travellers &bull; Seat 12C confirmed.`}
+              </div>
+            </div>
+            <div class="fm-diff-strip ${isBug ? "bug" : "ok"}">
+              <span>${isBug ? "&#9888; UI allowed Exit Row 14A -> API 422" : "&#10003; Exit Row locked -> Seat 12C (200 OK)"}</span>
+              <span>${isBug ? "SPEC GAP" : "RULE ACTIVE"}</span>
+            </div>
+          </div>`;
+      } else {
+        uiMockHtml = `${uatBarHtml}
+          <div class="flight-mock-wrap">
+            <div class="flight-mock-card ${isBug ? "is-bug" : "is-ok"}">
+              <div class="seat-head-bar">
+                <span class="seat-pax-pill">B2B Partner Credit Wallet</span>
+                <span>Checkout Gate</span>
+              </div>
+              <div class="wallet-rows">
+                <div class="wallet-row"><span>Available Partner Credit</span><strong>MYR 200.00</strong></div>
+                <div class="wallet-row"><span>Booking Order Total</span><strong>MYR 200.00</strong></div>
+                <div class="wallet-row"><span>Balance After Checkout</span><strong style="color:${isBug ? "#FCA5A5" : "#86EFAC"};">MYR 0.00</strong></div>
+              </div>
+              <div class="wallet-btn-mock ${isBug ? "bug" : "ok"}">
+                ${isBug ? "&#10005; Confirm Booking (Blocked — Insufficient Credit)" : "&#10003; Confirm Booking (Eligible &bull; Exact Match)"}
+              </div>
+            </div>
+            <div class="fm-diff-strip ${isBug ? "bug" : "ok"}">
+              <span>${isBug ? "&#9888; 200.00 &gt; 200.00 evaluated FALSE" : "&#10003; 200.00 &gt;= 200.00 evaluated TRUE"}</span>
+              <span>${isBug ? "BOUNDARY BUG" : "FIXED"}</span>
+            </div>
+          </div>`;
+      }
+
+      caseStageEl.innerHTML = `
+        <div class="demo-req-box">
+          <strong>Business Requirement / Acceptance Criteria</strong>
+          ${c.req}
+        </div>
+        <div class="proof-split">
+          <div class="mock-card">
+            <div class="mock-card-bar"><span>Mock Frontend UI</span><span class="${ui.badgeCls}">${ui.badge}</span></div>
+            ${uiMockHtml}
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-bar"><span>${c.jsonTitle}</span><span class="badge-info">RAW LOG</span></div>
+            <pre class="mock-code">${isBug ? c.jsonBug : c.jsonFixed}</pre>
+          </div>
+        </div>
+        <div class="demo-verdict-box">
+          <div class="demo-verdict-head">
+            <span class="${v.cls}">${v.badge}</span>
+            <button type="button" id="copyDemoJiraBtn" class="btn-outline btn-xs">Copy JIRA Note</button>
+          </div>
+          <div style="font-size:0.84rem;color:#E5E5E5;">${v.text}</div>
+          <pre class="demo-jira-note">${jiraTxt}</pre>
+        </div>
+      `;
+
+      const fmBtn = document.getElementById("fmDetailsBtn");
+      const fmDrawer = document.getElementById("fmDrawer");
+      if (fmBtn && fmDrawer) {
+        fmBtn.addEventListener("click", () => {
+          const open = !fmDrawer.hidden;
+          fmDrawer.hidden = open;
+          fmBtn.setAttribute("aria-expanded", String(!open));
+          fmBtn.innerHTML = open ? "More Details &#9662;" : "More Details &#9652;";
+        });
+      }
+
+      const copyJiraBtn = document.getElementById("copyDemoJiraBtn");
+      if (copyJiraBtn) {
+        copyJiraBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(jiraTxt);
+            copyJiraBtn.textContent = "Copied!";
+            setTimeout(() => { copyJiraBtn.textContent = "Copy JIRA Note"; }, 1500);
+          } catch {}
+        });
+      }
+    }
+
+    function openDemoModal(triggerEl) {
+      lastDemoTrigger = triggerEl || document.activeElement;
+      renderGuidedCase();
+      dModal.classList.add("open");
+      dModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+
+    function closeDemoModal() {
+      if (!dModal.classList.contains("open")) return;
+      dModal.classList.remove("open");
+      dModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastDemoTrigger && typeof lastDemoTrigger.focus === "function") lastDemoTrigger.focus();
+    }
+
+    document.querySelectorAll("[data-open-demo]").forEach(btn => {
+      btn.addEventListener("click", () => openDemoModal(btn));
+    });
+    dModal.querySelectorAll(".demo-state-btn").forEach(btn => {
+      btn.addEventListener("click", () => { activeState = btn.dataset.demoState; renderGuidedCase(); });
+    });
+
+    closeBtn.addEventListener("click", closeDemoModal);
+    dModal.addEventListener("click", (e) => { if (e.target === dModal) closeDemoModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (!dModal.classList.contains("open")) return;
+      if (e.key === "Escape") { closeDemoModal(); return; }
+      if (e.key === "Tab") {
+        const focusable = dDialog.querySelectorAll('button:not([hidden]), [href], input, textarea, [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  })();
+
   renderProjects();
   renderTimeline();
   renderSkills("ba");

@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF6A2B'/%3E%3Cstop offset='100%25' stop-color='%23B91C1C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='800' fill='%23ffffff'%3EOY%3C/text%3E%3C/svg%3E" />
 
-  <link rel="stylesheet" href="assets/styles.css?v=20261222b" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261222e" />
 </head>
 
 <body>
@@ -65,6 +65,7 @@
       <nav class="nav-links glass-pill-nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#ai-workflow">AI Workflow</a>
+        <a href="#live-demo">Demo</a>
         <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -88,6 +89,7 @@
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
       <a href="#about">About</a>
       <a href="#ai-workflow">AI Workflow</a>
+      <a href="#live-demo">Demo</a>
       <a href="#projects">Work</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -130,6 +132,7 @@
 
             <nav class="hero-nav glass-pill-nav" aria-label="Hero Navigation">
               <a href="#ai-workflow">AI Workflow</a>
+              <a href="#live-demo">Demo</a>
               <a href="#projects">Work</a>
               <a href="#experience">Experience</a>
               <a href="#skills">Skills</a>
@@ -420,11 +423,49 @@
       </section>
 
       <!-- ================================================================
+           (03) LIVE BA & API DEMO LAUNCHER (Collapsed Card -> Full Modal)
+           ================================================================ -->
+      <section id="live-demo" class="ed-section ed-section-compact" aria-labelledby="demoSectionHeading">
+        <div class="index-bar">
+          <span class="index-num">(03) LIVE DEMO</span>
+          <span class="index-rule" aria-hidden="true"></span>
+          <span class="index-meta">INTERACTIVE SANDBOX &bull; 100% CLIENT-SIDE</span>
+        </div>
+
+        <div class="demo-launcher-card">
+          <div class="bento-top-line" aria-hidden="true"></div>
+          <div class="demo-launcher-grid">
+            <div>
+              <span class="bento-kicker">&#10022; Proof in action.</span>
+              <h2 id="demoSectionHeading" class="demo-launcher-title">Requirement &amp; API Log <span
+                  class="serif-it">Walkthrough.</span></h2>
+              <p class="demo-launcher-desc">
+                Inspect 3 realistic BA &amp; QA cases — toggle between <strong>Simulated Bug</strong> and <strong>Fixed
+                  State</strong> to see how I cross-check live UI screens against raw JSON API logs and write actionable
+                JIRA handoffs.
+              </p>
+              <div class="demo-launcher-pills">
+                <span class="aurem-card-pill">Promo Fare Mapping</span>
+                <span class="aurem-card-pill">Exit-Row Seat Safety</span>
+                <span class="aurem-card-pill">Credit Balance Boundary</span>
+              </div>
+            </div>
+            <div class="demo-launcher-actions no-print">
+              <button type="button" class="pill-cta pill-cta-orange" data-open-demo="cases" aria-haspopup="dialog">
+                <span>Launch Interactive Demo</span>
+                <span class="pill-arrow pill-arrow-white" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
            PORTFOLIO PROJECTS (Bento Grid + Interactive 4-Step Modals)
            ================================================================ -->
       <section id="projects" class="ed-section" aria-labelledby="projectsHeading">
         <div class="index-bar">
-          <span class="index-num">(03) SELECTED WORK</span>
+          <span class="index-num">(04) SELECTED WORK</span>
           <span class="index-rule" aria-hidden="true"></span>
           <span class="index-meta">6 CASE FLOWS &bull; CLICK TO INSPECT</span>
         </div>
@@ -481,7 +522,7 @@
            ================================================================ -->
       <section id="experience" class="ed-section" aria-labelledby="expHeading">
         <div class="index-bar">
-          <span class="index-num">(04) CAREER JOURNEY</span>
+          <span class="index-num">(05) CAREER JOURNEY</span>
           <span class="index-rule" aria-hidden="true"></span>
           <span class="index-meta">2015 &ndash; PRESENT &bull; 7+ YEARS</span>
         </div>
@@ -512,7 +553,7 @@
            ================================================================ -->
       <section id="skills" class="ed-section" aria-labelledby="skillsHeading">
         <div class="index-bar">
-          <span class="index-num">(05) CAPABILITIES</span>
+          <span class="index-num">(06) CAPABILITIES</span>
           <span class="index-rule" aria-hidden="true"></span>
           <span class="index-meta">6 CATEGORIES &bull; TRANSFERABLE</span>
         </div>
@@ -693,7 +734,44 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=20261222b" defer></script>
+  <!-- Accessible Guided BA & API Log Walkthrough Modal -->
+  <div id="demoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog aurem-modal-dialog demo-modal-dialog">
+      <div class="modal-top-bar" aria-hidden="true"></div>
+      <div class="modal-inner">
+        <div class="modal-head">
+          <div>
+            <span class="modal-eyebrow">&#10022; INTERACTIVE BA WALKTHROUGH</span>
+            <h3 id="demoModalTitle" class="modal-title">Requirement &amp; API Log <span class="serif-it">Demo.</span>
+            </h3>
+            <p class="modal-sub">Toggle <strong>Simulated Bug</strong> vs. <strong>Fixed State</strong> to inspect UI
+              screens, raw JSON logs &amp; JIRA handoffs.</p>
+          </div>
+          <button id="closeDemoModalBtn" type="button" class="modal-close-btn" aria-label="Close live demo"
+            title="Close (Esc)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="demo-cases-bar">
+          <div id="demoCaseBtns" class="demo-case-pills" role="group" aria-label="Select guided BA scenario"></div>
+          <div class="demo-state-toggle" role="group" aria-label="Toggle bug or fixed state">
+            <button type="button" class="demo-state-btn active" data-demo-state="bug">Simulated Bug</button>
+            <button type="button" class="demo-state-btn" data-demo-state="fixed">Fixed State</button>
+          </div>
+        </div>
+
+        <div id="demoCaseStage" class="demo-case-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js?v=20261222e" defer></script>
 </body>
 
 </html>
